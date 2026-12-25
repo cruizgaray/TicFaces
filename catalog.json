@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "updated": "2026-12-25",
   "faces": [
     {
@@ -92,6 +92,13 @@
       "name": "TicStreet",
       "subtitle": "Industrial cream · Steps/Battery arcs",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticstreet-release.apk"
+    },
+    {
+      "id": "ticdune",
+      "packageName": "com.ticwatch.ticdune",
+      "name": "TicDune",
+      "subtitle": "Sandstone desert · Pastel giant time",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticdune-release.apk"
     }
   ]
 }

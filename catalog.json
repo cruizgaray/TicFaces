@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "updated": "2026-12-25",
   "faces": [
     {
@@ -106,6 +106,14 @@
       "name": "TicMisti",
       "subtitle": "El Misti Arequipa · XL stacked · 6 colors",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticmisti-release.apk"
+    },
+    {
+      "id": "tictrail",
+      "packageName": "com.ticwatch.tictrail",
+      "name": "TicTrail",
+      "subtitle": "Outdoor dashboard · Wallet · 8 pastel colors",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/tictrail-release.apk",
+      "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/tictrail/src/main/res/drawable-nodpi/preview.png"
     }
   ]
 }

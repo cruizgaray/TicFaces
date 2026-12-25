@@ -15,6 +15,7 @@
     <string name="guide_title">Instalar y personalizar</string>
     <string name="guide_body">ADB Wi-Fi directo (integrado):\n1. Activa Depuración ADB en tu TicWatch (Opciones de desarrollador).\n2. Habilita el puerto clásico TCP/IP 5555 una vez desde PC (adb tcpip 5555), luego pulsa "ADB Wi-Fi" arriba y escribe la IP del reloj.\n3. Pulsa "Instalar" en cualquier carátula y acepta el aviso de depuración en el reloj la primera vez.\n\nAlternativa sin PC:\nPulsa "Enviar APK" para compartirla con Bugjaeger o Wear Installer 2 (compatible con emparejamiento TLS de Wear OS 4).\n\nPersonalizar:\nAbre Mobvoi Health → Dispositivo → Esferas → Personalizar para cambiar colores y complicaciones.</string>
     <string name="share_chooser_title">Enviar APK de carátula a…</string>
+    <string name="saved_to_downloads">Guardado en Descargas/TicFaces/%1$s</string>
     <string name="download_error">No se pudo descargar el APK. Verifica que el Release esté publicado en GitHub.</string>
     <string name="btn_watch_manager">Gestor reloj</string>
 

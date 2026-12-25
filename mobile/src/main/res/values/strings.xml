@@ -15,6 +15,7 @@
     <string name="guide_title">Install &amp; Customize</string>
     <string name="guide_body">Direct ADB Wi-Fi (built-in):\n1. Enable ADB debugging on your TicWatch (Developer Options).\n2. Enable classic TCP/IP port 5555 once from a PC (adb tcpip 5555), then tap "ADB Wi-Fi" above and enter the watch IP.\n3. Tap "Install" on any watch face — approve the debugging prompt on your watch once.\n\nNo-PC alternative:\nTap "Send APK" to share any watch face with Bugjaeger or Wear Installer 2 (supports Wear OS 4 TLS pairing).\n\nCustomize:\nOpen Mobvoi Health → Device → Watch Faces → Customize to change colors and complications.</string>
     <string name="share_chooser_title">Send watch face APK to…</string>
+    <string name="saved_to_downloads">Saved in Downloads/TicFaces/%1$s</string>
     <string name="download_error">Could not download APK. Make sure the GitHub Release is published.</string>
     <string name="btn_watch_manager">Watch Manager</string>
 

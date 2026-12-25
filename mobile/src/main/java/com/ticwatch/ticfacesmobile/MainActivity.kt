@@ -1,8 +1,12 @@
 package com.ticwatch.ticfacesmobile
 
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -179,6 +183,14 @@ private fun TicFacesMobileApp() {
             busyId = null
             busyLabel = null
             if (file != null) {
+                val saved = saveApkToDownloads(context, fileName, file)
+                if (saved) {
+                    Toast.makeText(
+                        context,
+                        context.getString(R.string.saved_to_downloads, fileName),
+                        Toast.LENGTH_LONG,
+                    ).show()
+                }
                 shareApk(context, file, chooserTitle)
             } else {
                 Toast.makeText(context, downloadErr, Toast.LENGTH_LONG).show()
@@ -764,6 +776,49 @@ private suspend fun downloadApkToCache(
     }
 }
 
+private suspend fun saveApkToDownloads(
+    context: Context,
+    fileName: String,
+    sourceFile: File,
+): Boolean = withContext(Dispatchers.IO) {
+    try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val resolver = context.contentResolver
+            val relativePath = Environment.DIRECTORY_DOWNLOADS + "/TicFaces/"
+            // Remove existing entry with same display name in Downloads/TicFaces to avoid duplicates
+            resolver.delete(
+                MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                "${MediaStore.Downloads.DISPLAY_NAME} = ? AND ${MediaStore.Downloads.RELATIVE_PATH} = ?",
+                arrayOf(fileName, relativePath),
+            )
+            val values = ContentValues().apply {
+                put(MediaStore.Downloads.DISPLAY_NAME, fileName)
+                put(MediaStore.Downloads.MIME_TYPE, "application/vnd.android.package-archive")
+                put(MediaStore.Downloads.RELATIVE_PATH, relativePath)
+                put(MediaStore.Downloads.IS_PENDING, 1)
+            }
+            val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return@withContext false
+            resolver.openOutputStream(uri)?.use { output ->
+                sourceFile.inputStream().use { input -> input.copyTo(output) }
+            } ?: return@withContext false
+            values.clear()
+            values.put(MediaStore.Downloads.IS_PENDING, 0)
+            resolver.update(uri, values, null, null)
+            true
+        } else {
+            val dir = File(
+                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+                "TicFaces",
+            ).apply { mkdirs() }
+            val dest = File(dir, fileName)
+            sourceFile.copyTo(dest, overwrite = true)
+            true
+        }
+    } catch (_: Exception) {
+        false
+    }
+}
+
 private fun shareApk(context: Context, file: File, chooserTitle: String) {
     val uri = FileProvider.getUriForFile(
         context,
@@ -771,7 +826,7 @@ private fun shareApk(context: Context, file: File, chooserTitle: String) {
         file,
     )
     val intent = Intent(Intent.ACTION_SEND).apply {
-        type = "application/vnd.android.package-archive"
+        type = "*/*"
         putExtra(Intent.EXTRA_STREAM, uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="ANALOG" />
+    <Metadata key="PREVIEW_TIME" value="10:10:25" />
+
+    <UserConfigurations>
+        <ColorConfiguration id="themeColor" displayName="theme_color_label" defaultValue="sandstone">
+            <ColorOption id="sandstone" displayName="color_sandstone" colors="#FFD6C0A2 #FFF5ECE0 #FFF97316" />
+            <ColorOption id="green" displayName="color_green" colors="#FF34D399 #FFFFFFFF #FF10B981" />
+            <ColorOption id="amber" displayName="color_amber" colors="#FFFBBF24 #FFFFFFFF #FFF59E0B" />
+            <ColorOption id="blue" displayName="color_blue" colors="#FF38BDF8 #FFFFFFFF #FF0EA5E9" />
+            <ColorOption id="red" displayName="color_red" colors="#FFFB7185 #FFFFFFFF #FFEF4444" />
+            <ColorOption id="graphite" displayName="color_graphite" colors="#FFA1A1AA #FFFFFFFF #FFE4E4E7" />
+        </ColorConfiguration>
+    </UserConfigurations>
+
+    <Scene backgroundColor="#FF000000">
+        <!-- Esfera minimalista de 60 marcas -->
+        <PartImage x="0" y="0" width="450" height="450">
+            <Variant mode="AMBIENT" target="alpha" value="110" />
+            <Image resource="chrono_dial" />
+        </PartImage>
+
+        <!-- COMPLICACIÓN 1 (superior): por defecto Fecha, editable -->
+        <ComplicationSlot slotId="1" name="comp_top" x="160" y="88" width="130" height="46"
+            supportedTypes="SHORT_TEXT RANGED_VALUE SMALL_IMAGE MONOCHROMATIC_IMAGE EMPTY">
+            <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE" defaultSystemProviderType="SHORT_TEXT" />
+            <BoundingRoundBox x="0" y="0" width="130" height="46" cornerRadius="23" />
+            <Complication type="SHORT_TEXT">
+                <PartText x="0" y="4" width="130" height="38">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER">
+                        <Font family="sans-serif-condensed" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.0]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartText x="0" y="4" width="130" height="38">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER">
+                        <Font family="sans-serif-condensed" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.0]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="47" y="5" width="36" height="36" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="47" y="5" width="36" height="36">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- COMPLICACIÓN 2 (inferior): por defecto Batería, editable -->
+        <ComplicationSlot slotId="2" name="comp_bottom" x="160" y="314" width="130" height="46"
+            supportedTypes="SHORT_TEXT RANGED_VALUE SMALL_IMAGE MONOCHROMATIC_IMAGE EMPTY">
+            <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="SHORT_TEXT" />
+            <BoundingRoundBox x="0" y="0" width="130" height="46" cornerRadius="23" />
+            <Complication type="SHORT_TEXT">
+                <PartText x="0" y="4" width="130" height="38">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER">
+                        <Font family="sans-serif-condensed" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartText x="0" y="4" width="130" height="38">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER">
+                        <Font family="sans-serif-condensed" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="47" y="5" width="36" height="36" tintColor="[CONFIGURATION.themeColor.1]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="47" y="5" width="36" height="36">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- RELOJ ANALÓGICO BAUHAUS (agujas vectoriales nítidas) -->
+        <AnalogClock x="0" y="0" width="450" height="450">
+            <HourHand x="218" y="96" width="14" height="140" pivotX="0.5" pivotY="0.92">
+                <Variant mode="AMBIENT" target="alpha" value="200" />
+                <PartDraw x="0" y="0" width="14" height="140">
+                    <RoundRectangle x="0" y="0" width="14" height="140" cornerRadiusX="7" cornerRadiusY="7">
+                        <Fill color="[CONFIGURATION.themeColor.0]" />
+                    </RoundRectangle>
+                </PartDraw>
+            </HourHand>
+            <MinuteHand x="220" y="42" width="10" height="194" pivotX="0.5" pivotY="0.94">
+                <Variant mode="AMBIENT" target="alpha" value="200" />
+                <PartDraw x="0" y="0" width="10" height="194">
+                    <RoundRectangle x="0" y="0" width="10" height="194" cornerRadiusX="5" cornerRadiusY="5">
+                        <Fill color="[CONFIGURATION.themeColor.1]" />
+                    </RoundRectangle>
+                </PartDraw>
+            </MinuteHand>
+            <SecondHand x="223" y="28" width="4" height="228" pivotX="0.5" pivotY="0.86">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <PartDraw x="0" y="0" width="4" height="228">
+                    <RoundRectangle x="0" y="0" width="4" height="228" cornerRadiusX="2" cornerRadiusY="2">
+                        <Fill color="[CONFIGURATION.themeColor.2]" />
+                    </RoundRectangle>
+                </PartDraw>
+            </SecondHand>
+        </AnalogClock>
+
+        <!-- Pivote central -->
+        <PartDraw x="215" y="215" width="20" height="20">
+            <Ellipse x="0" y="0" width="20" height="20">
+                <Fill color="[CONFIGURATION.themeColor.1]" />
+            </Ellipse>
+        </PartDraw>
+    </Scene>
+</WatchFace>

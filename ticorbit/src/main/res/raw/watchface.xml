@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+    <Metadata key="PREVIEW_TIME" value="09:28:00" />
+
+    <UserConfigurations>
+        <ColorConfiguration id="themeColor" displayName="theme_color_label" defaultValue="green">
+            <ColorOption id="green" displayName="color_green" colors="#FF34D399 #FF38BDF8 #FFFFFFFF" />
+            <ColorOption id="sandstone" displayName="color_sandstone" colors="#FFD6C0A2 #FFB09574 #FFF5ECE0" />
+            <ColorOption id="cyan" displayName="color_cyan" colors="#FF22D3EE #FF818CF8 #FFFFFFFF" />
+            <ColorOption id="lavender" displayName="color_lavender" colors="#FFA78BFA #FFF472B6 #FFFFFFFF" />
+            <ColorOption id="amber" displayName="color_amber" colors="#FFFBBF24 #FFFB7185 #FFFFFFFF" />
+            <ColorOption id="graphite" displayName="color_graphite" colors="#FFE4E4E7 #FF71717A #FFFFFFFF" />
+        </ColorConfiguration>
+    </UserConfigurations>
+
+    <Scene backgroundColor="#FF000000">
+        <!-- Pista exterior oscura (desaparece en AOD) -->
+        <PartDraw x="16" y="16" width="418" height="418" alpha="65">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Ellipse x="0" y="0" width="418" height="418">
+                <Stroke color="#FFFFFFFF" thickness="14" />
+            </Ellipse>
+        </PartDraw>
+
+        <!-- ANILLO EXTERIOR VIVO: BATERÍA % -->
+        <PartDraw x="16" y="16" width="418" height="418">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Arc centerX="209" centerY="209" width="418" height="418" startAngle="0" endAngle="360">
+                <Transform target="endAngle" value="([BATTERY_PERCENT] / 100.0) * 360.0" />
+                <Stroke color="[CONFIGURATION.themeColor.0]" thickness="14" cap="ROUND" />
+            </Arc>
+        </PartDraw>
+
+        <!-- ANILLO INTERIOR VIVO: SEGUNDOS -->
+        <PartDraw x="42" y="42" width="366" height="366">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Arc centerX="183" centerY="183" width="366" height="366" startAngle="0" endAngle="360">
+                <Transform target="endAngle" value="([SECOND_Z] / 60.0) * 360.0" />
+                <Stroke color="[CONFIGURATION.themeColor.1]" thickness="10" cap="ROUND" />
+            </Arc>
+        </PartDraw>
+
+        <!-- COMPLICACIÓN 1 (arriba): por defecto Fecha, editable -->
+        <ComplicationSlot slotId="1" name="comp_top" x="155" y="96" width="140" height="42"
+            supportedTypes="SHORT_TEXT RANGED_VALUE SMALL_IMAGE MONOCHROMATIC_IMAGE EMPTY">
+            <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE" defaultSystemProviderType="SHORT_TEXT" />
+            <BoundingRoundBox x="0" y="0" width="140" height="42" cornerRadius="21" />
+            <Complication type="SHORT_TEXT">
+                <PartText x="0" y="3" width="140" height="36">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER">
+                        <Font family="sans-serif-condensed" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.0]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartText x="0" y="3" width="140" height="36">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER">
+                        <Font family="sans-serif-condensed" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.0]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="52" y="3" width="36" height="36" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="52" y="3" width="36" height="36">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- HORA DIGITAL CENTRAL -->
+        <DigitalClock x="60" y="148" width="330" height="150" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.15">
+            <TimeText x="0" y="0" width="330" height="150" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                <Font family="sans-serif-condensed" size="116" weight="BOLD" color="[CONFIGURATION.themeColor.2]" />
+                <Variant mode="AMBIENT" target="alpha" value="200" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- COMPLICACIÓN 2 (abajo): por defecto Pasos, editable -->
+        <ComplicationSlot slotId="2" name="comp_bottom" x="155" y="308" width="140" height="44"
+            supportedTypes="SHORT_TEXT RANGED_VALUE SMALL_IMAGE MONOCHROMATIC_IMAGE EMPTY">
+            <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" />
+            <BoundingRoundBox x="0" y="0" width="140" height="44" cornerRadius="22" />
+            <Complication type="SHORT_TEXT">
+                <PartText x="0" y="4" width="140" height="36">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER">
+                        <Font family="sans-serif-condensed" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartText x="0" y="4" width="140" height="36">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER">
+                        <Font family="sans-serif-condensed" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="52" y="4" width="36" height="36" tintColor="[CONFIGURATION.themeColor.1]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="52" y="4" width="36" height="36">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+    </Scene>
+</WatchFace>

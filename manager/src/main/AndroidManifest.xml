@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.hardware.type.watch" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <queries>
+        <package android:name="com.ticwatch.ticbig" />
+        <package android:name="com.ticwatch.ticstack" />
+        <package android:name="com.ticwatch.ticmachu" />
+        <package android:name="com.ticwatch.ticatlas" />
+        <package android:name="com.ticwatch.ticchrono" />
+        <package android:name="com.ticwatch.ticorbit" />
+        <package android:name="com.ticwatch.ticroyal" />
+        <package android:name="com.ticwatch.ticsplit" />
+        <package android:name="com.ticwatch.ticultra" />
+        <package android:name="com.ticwatch.ticclassic" />
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:label="TicFaces W6"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.DeviceDefault">
+
+        <meta-data
+            android:name="com.google.android.wearable.standalone"
+            android:value="true" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

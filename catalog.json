@@ -1,0 +1,76 @@
+{
+  "version": 8,
+  "updated": "2026-12-25",
+  "faces": [
+    {
+      "id": "ticbig",
+      "packageName": "com.ticwatch.ticbig",
+      "name": "TicBig",
+      "subtitle": "Editorial +50% · 6 colors · 2 comp.",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.0.0/ticbig-release.apk"
+    },
+    {
+      "id": "ticstack",
+      "packageName": "com.ticwatch.ticstack",
+      "name": "TicStack",
+      "subtitle": "AMOLED stacked · Sandstone/Green",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.0.0/ticstack-release.apk"
+    },
+    {
+      "id": "ticmachu",
+      "packageName": "com.ticwatch.ticmachu",
+      "name": "TicMachu",
+      "subtitle": "Machu Picchu · 5 colors · 2 comp.",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.0.0/ticmachu-release.apk"
+    },
+    {
+      "id": "ticatlas",
+      "packageName": "com.ticwatch.ticatlas",
+      "name": "TicAtlas",
+      "subtitle": "Topographic · Wallet · 6 colors",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.0.0/ticatlas-release.apk"
+    },
+    {
+      "id": "ticchrono",
+      "packageName": "com.ticwatch.ticchrono",
+      "name": "TicChrono",
+      "subtitle": "Bauhaus analog · 6 colors · 2 comp.",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.0.0/ticchrono-release.apk"
+    },
+    {
+      "id": "ticorbit",
+      "packageName": "com.ticwatch.ticorbit",
+      "name": "TicOrbit",
+      "subtitle": "Live orbital rings · 6 colors",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.0.0/ticorbit-release.apk"
+    },
+    {
+      "id": "ticroyal",
+      "packageName": "com.ticwatch.ticroyal",
+      "name": "TicRoyal",
+      "subtitle": "Gold & obsidian · 3 sub-dials",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.0.0/ticroyal-release.apk"
+    },
+    {
+      "id": "ticsplit",
+      "packageName": "com.ticwatch.ticsplit",
+      "name": "TicSplit",
+      "subtitle": "Split panel · Orange/Bronze · 3 comp.",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.0.0/ticsplit-release.apk"
+    },
+    {
+      "id": "ticultra",
+      "packageName": "com.ticwatch.ticultra",
+      "name": "TicUltra",
+      "subtitle": "Tactical hybrid · Orange · 2 comp.",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.0.0/ticultra-release.apk"
+    },
+    {
+      "id": "ticclassic",
+      "packageName": "com.ticwatch.ticclassic",
+      "name": "TicClassic",
+      "subtitle": "Sunburst · 8 pastel colors",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.0.0/ticclassic-release.apk"
+    }
+  ]
+}

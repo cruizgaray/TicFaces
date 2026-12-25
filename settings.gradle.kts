@@ -1,0 +1,29 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "TicFaces"
+include(":ticbig")
+include(":ticstack")
+include(":ticmachu")
+include(":ticatlas")
+include(":ticchrono")
+include(":ticorbit")
+include(":ticroyal")
+include(":ticsplit")
+include(":ticultra")
+include(":ticclassic")
+include(":manager")
+include(":mobile")

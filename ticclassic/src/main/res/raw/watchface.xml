@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="ANALOG" />
+    <Metadata key="PREVIEW_TIME" value="10:08:25" />
+
+    <UserConfigurations>
+        <ColorConfiguration id="themeColor" displayName="theme_color_label" defaultValue="green">
+            <ColorOption id="green" displayName="color_green" colors="#FFF5F2EA #FFD4DDD2 #FFF97316 #FF21543E" />
+            <ColorOption id="blue" displayName="color_blue" colors="#FFF5F7FA #FFC5D8EC #FFF59E0B #FF204364" />
+            <ColorOption id="sandstone" displayName="color_sandstone" colors="#FFFBF6EE #FFE6D7C3 #FFD97706 #FF7A6650" />
+            <ColorOption id="orange" displayName="color_orange" colors="#FFFFF4EC #FFFED7AA #FFFBBF24 #FF8A4420" />
+            <ColorOption id="sage" displayName="color_sage" colors="#FFF4F8F5 #FFCDE0D4 #FFE09F67 #FF4A6B58" />
+            <ColorOption id="lavender" displayName="color_lavender" colors="#FFF6F4FB #FFD4CEE8 #FFF29CB8 #FF4B4973" />
+            <ColorOption id="rose" displayName="color_rose" colors="#FFFAF2F4 #FFEACCD4 #FFEAB308 #FF6E4652" />
+            <ColorOption id="stone" displayName="color_stone" colors="#FFF6F4F0 #FFDED8CE #FFDD7B3F #FF625B50" />
+        </ColorConfiguration>
+    </UserConfigurations>
+
+    <Scene backgroundColor="[CONFIGURATION.themeColor.3]">
+        <!-- Fondo negro puro en modo Ambiente (AOD) -->
+        <PartDraw x="0" y="0" width="450" height="450" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255" />
+            <Rectangle x="0" y="0" width="450" height="450">
+                <Fill color="#FF000000" />
+            </Rectangle>
+        </PartDraw>
+
+        <!-- Capa sunburst transparente + índices 24h + 12/6 + subesferas (SIN marca) -->
+        <PartImage x="0" y="0" width="450" height="450">
+            <Variant mode="AMBIENT" target="alpha" value="105" />
+            <Image resource="classic_overlay" />
+        </PartImage>
+
+        <!-- COMPLICACIÓN 1 (bajo el 12): por defecto Fecha, editable -->
+        <ComplicationSlot slotId="1" name="comp_top_slot" x="155" y="106" width="140" height="40"
+            supportedTypes="SHORT_TEXT RANGED_VALUE SMALL_IMAGE MONOCHROMATIC_IMAGE EMPTY">
+            <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE" defaultSystemProviderType="SHORT_TEXT" />
+            <BoundingRoundBox x="0" y="0" width="140" height="40" cornerRadius="20" />
+            <Complication type="SHORT_TEXT">
+                <PartText x="0" y="4" width="140" height="32">
+                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Text align="CENTER">
+                        <Font family="sans-serif-condensed" size="21" weight="BOLD" color="[CONFIGURATION.themeColor.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartText x="0" y="4" width="140" height="32">
+                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Text align="CENTER">
+                        <Font family="sans-serif-condensed" size="21" weight="BOLD" color="[CONFIGURATION.themeColor.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="54" y="4" width="32" height="32" tintColor="[CONFIGURATION.themeColor.1]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="54" y="4" width="32" height="32">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- HORA DIGITAL DISCRETA (sobre el 6) -->
+        <DigitalClock x="155" y="310" width="140" height="42">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText x="0" y="0" width="140" height="42" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                <Font family="sans-serif-condensed" size="30" weight="BOLD" color="[CONFIGURATION.themeColor.0]" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- SUBESFERA IZQUIERDA (24H real: aguja gira 1 vuelta cada 24 horas) -->
+        <PartDraw x="124" y="182" width="4" height="48" pivotX="0.5" pivotY="0.90">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Transform target="angle" value="([HOUR_0_23] + [MINUTE] / 60.0) * 15.0" />
+            <RoundRectangle x="0" y="0" width="4" height="48" cornerRadiusX="2" cornerRadiusY="2">
+                <Fill color="[CONFIGURATION.themeColor.0]" />
+            </RoundRectangle>
+        </PartDraw>
+        <PartDraw x="121" y="220" width="10" height="10">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Ellipse x="0" y="0" width="10" height="10">
+                <Fill color="[CONFIGURATION.themeColor.0]" />
+            </Ellipse>
+        </PartDraw>
+
+        <!-- SUBESFERA DERECHA (60s real: aguja segundera secundaria) -->
+        <PartDraw x="322" y="182" width="4" height="48" pivotX="0.5" pivotY="0.90">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Transform target="angle" value="[SECOND_Z] * 6.0" />
+            <RoundRectangle x="0" y="0" width="4" height="48" cornerRadiusX="2" cornerRadiusY="2">
+                <Fill color="[CONFIGURATION.themeColor.2]" />
+            </RoundRectangle>
+        </PartDraw>
+        <PartDraw x="319" y="220" width="10" height="10">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Ellipse x="0" y="0" width="10" height="10">
+                <Fill color="[CONFIGURATION.themeColor.2]" />
+            </Ellipse>
+        </PartDraw>
+
+        <!-- AGUJAS CLÁSICAS METÁLICAS -->
+        <AnalogClock x="0" y="0" width="450" height="450">
+            <HourHand x="219" y="106" width="12" height="132" pivotX="0.5" pivotY="0.90">
+                <Variant mode="AMBIENT" target="alpha" value="200" />
+                <PartDraw x="0" y="0" width="12" height="132">
+                    <RoundRectangle x="0" y="0" width="12" height="132" cornerRadiusX="6" cornerRadiusY="6">
+                        <Fill color="[CONFIGURATION.themeColor.0]" />
+                    </RoundRectangle>
+                </PartDraw>
+            </HourHand>
+            <MinuteHand x="221" y="52" width="8" height="186" pivotX="0.5" pivotY="0.93">
+                <Variant mode="AMBIENT" target="alpha" value="200" />
+                <PartDraw x="0" y="0" width="8" height="186">
+                    <RoundRectangle x="0" y="0" width="8" height="186" cornerRadiusX="4" cornerRadiusY="4">
+                        <Fill color="[CONFIGURATION.themeColor.0]" />
+                    </RoundRectangle>
+                </PartDraw>
+            </MinuteHand>
+            <SecondHand x="223" y="30" width="4" height="226" pivotX="0.5" pivotY="0.86">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <PartDraw x="0" y="0" width="4" height="226">
+                    <RoundRectangle x="0" y="0" width="4" height="226" cornerRadiusX="2" cornerRadiusY="2">
+                        <Fill color="[CONFIGURATION.themeColor.2]" />
+                    </RoundRectangle>
+                </PartDraw>
+            </SecondHand>
+        </AnalogClock>
+
+        <!-- Pivote central -->
+        <PartDraw x="217" y="217" width="16" height="16">
+            <Ellipse x="0" y="0" width="16" height="16">
+                <Fill color="[CONFIGURATION.themeColor.0]" />
+            </Ellipse>
+        </PartDraw>
+    </Scene>
+</WatchFace>

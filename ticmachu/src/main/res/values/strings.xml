@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicMachu W6</string>
+    <string name="theme_color_label">Color</string>
+    <string name="color_sandstone">Sandstone</string>
+    <string name="color_green">Verde</string>
+    <string name="color_white">Blanco</string>
+    <string name="color_amber">Ámbar</string>
+    <string name="color_lavender">Lavanda</string>
+</resources>

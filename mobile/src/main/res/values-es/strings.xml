@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TicFaces</string>
+    <string name="subtitle">Carátulas WFF gratis para Wear OS 4</string>
+    <string name="status_local">%1$d carátulas listas</string>
+    <string name="status_remote">Sincronizado con GitHub (%1$d carátulas)</string>
+    <string name="status_offline">Sin red · mostrando catálogo local</string>
+    <string name="btn_send_apk">Enviar APK</string>
+    <string name="btn_downloading">Descargando…</string>
+    <string name="btn_guide">Cómo instalar</string>
+    <string name="btn_refresh">Actualizar</string>
+    <string name="btn_close">Cerrar</string>
+    <string name="guide_title">Instalar y personalizar</string>
+    <string name="guide_body">1. Pulsa "Enviar APK" en cualquier carátula para descargarla.\n\n2. Compártela con Bugjaeger o Wear Installer 2 para instalarla por Wi-Fi en tu TicWatch.\n\n3. Para cambiar colores (Sandstone, Verde, Naranja, pasteles…) y complicaciones, abre Mobvoi Health → Dispositivo → Esferas → Personalizar.</string>
+    <string name="share_chooser_title">Enviar APK de carátula a…</string>
+    <string name="download_error">No se pudo descargar el APK. Verifica que el Release v1.0.0 esté publicado en GitHub.</string>
+    <string name="btn_watch_manager">APK Gestor reloj</string>
+</resources>

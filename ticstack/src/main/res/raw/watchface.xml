@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+    <Metadata key="PREVIEW_TIME" value="09:28:00" />
+
+    <UserConfigurations>
+        <ColorConfiguration id="themeColor" displayName="theme_color_label" defaultValue="sandstone">
+            <ColorOption id="sandstone" displayName="color_sandstone" colors="#FFEADBC4 #FFD2B48C #FFA68966 #FF1F1914" />
+            <ColorOption id="green" displayName="color_green" colors="#FFD1FAE5 #FF34D399 #FF10B981 #FF0B221B" />
+            <ColorOption id="lavender" displayName="color_lavender" colors="#FFFFFFFF #FFB4C2FB #FF8EA2F2 #FF1C2454" />
+            <ColorOption id="blue" displayName="color_blue" colors="#FFE0F2FE #FF38BDF8 #FF0284C7 #FF0B1F33" />
+            <ColorOption id="amber" displayName="color_amber" colors="#FFFEF3C7 #FFF59E0B #FFD97706 #FF261A0A" />
+            <ColorOption id="graphite" displayName="color_graphite" colors="#FFFFFFFF #FFB8BFC9 #FF7C8492 #FF121417" />
+        </ColorConfiguration>
+    </UserConfigurations>
+
+    <Scene backgroundColor="#FF000000">
+        <!-- Anillo sutil exterior (desaparece en AOD) -->
+        <PartDraw x="16" y="16" width="418" height="418" alpha="95">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Ellipse x="0" y="0" width="418" height="418">
+                <Stroke color="[CONFIGURATION.themeColor.2]" thickness="3" />
+            </Ellipse>
+        </PartDraw>
+
+        <!-- FECHA ARRIBA -->
+        <PartText x="115" y="42" width="220" height="36" alpha="235">
+            <Variant mode="AMBIENT" target="alpha" value="130" />
+            <Text align="CENTER">
+                <Font family="sans-serif-condensed" size="26" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
+                    <Upper>
+                        <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /></Template>
+                    </Upper>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- HORA GIGANTE (arriba) -->
+        <DigitalClock x="45" y="64" width="360" height="168">
+            <TimeText x="0" y="0" width="360" height="168" format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                <Font family="sans-serif-condensed" size="182" weight="BOLD" color="[CONFIGURATION.themeColor.0]" />
+                <Variant mode="AMBIENT" target="alpha" value="195" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- MINUTOS GIGANTES (abajo) -->
+        <DigitalClock x="45" y="210" width="360" height="168">
+            <TimeText x="0" y="0" width="360" height="168" format="mm" align="CENTER">
+                <Font family="sans-serif-condensed" size="182" weight="BOLD" color="[CONFIGURATION.themeColor.1]" />
+                <Variant mode="AMBIENT" target="alpha" value="165" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- COMPLICACIÓN 1 (flanco izquierdo): por defecto Batería, editable -->
+        <ComplicationSlot slotId="1" name="comp_slot_left" x="34" y="185" width="76" height="76"
+            supportedTypes="SHORT_TEXT RANGED_VALUE SMALL_IMAGE MONOCHROMATIC_IMAGE EMPTY">
+            <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="SHORT_TEXT" />
+            <BoundingOval x="0" y="0" width="76" height="76" />
+            <Complication type="SHORT_TEXT">
+                <PartText x="0" y="18" width="76" height="40">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER">
+                        <Font family="sans-serif-condensed" size="21" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartText x="0" y="18" width="76" height="40">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER">
+                        <Font family="sans-serif-condensed" size="21" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="20" y="20" width="36" height="36" tintColor="[CONFIGURATION.themeColor.2]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="20" y="20" width="36" height="36">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- COMPLICACIÓN 2 (flanco derecho): por defecto Pasos, editable -->
+        <ComplicationSlot slotId="2" name="comp_slot_right" x="340" y="185" width="76" height="76"
+            supportedTypes="SHORT_TEXT RANGED_VALUE SMALL_IMAGE MONOCHROMATIC_IMAGE EMPTY">
+            <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" />
+            <BoundingOval x="0" y="0" width="76" height="76" />
+            <Complication type="SHORT_TEXT">
+                <PartText x="0" y="18" width="76" height="40">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER">
+                        <Font family="sans-serif-condensed" size="21" weight="BOLD" color="[CONFIGURATION.themeColor.0]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartText x="0" y="18" width="76" height="40">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER">
+                        <Font family="sans-serif-condensed" size="21" weight="BOLD" color="[CONFIGURATION.themeColor.0]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="20" y="20" width="36" height="36" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="20" y="20" width="36" height="36">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- SEGUNDOS DISCRETOS ABAJO -->
+        <PartText x="165" y="378" width="120" height="34" alpha="220">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER">
+                <Font family="sans-serif-condensed" size="24" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
+                    <Template>%s"<Parameter expression="[SECOND_Z]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+    </Scene>
+</WatchFace>

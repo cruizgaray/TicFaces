@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TicFaces</string>
+    <string name="subtitle">Free WFF Watch Faces for Wear OS 4</string>
+    <string name="status_local">%1$d watch faces ready</string>
+    <string name="status_remote">Synced with GitHub (%1$d faces)</string>
+    <string name="status_offline">Offline · showing built-in catalog</string>
+    <string name="btn_send_apk">Send APK</string>
+    <string name="btn_downloading">Downloading…</string>
+    <string name="btn_guide">How to install</string>
+    <string name="btn_refresh">Refresh</string>
+    <string name="btn_close">Close</string>
+    <string name="guide_title">Install &amp; Customize</string>
+    <string name="guide_body">1. Tap "Send APK" on any watch face to download it.\n\n2. Share it with Bugjaeger or Wear Installer 2 to install over Wi-Fi on your TicWatch.\n\n3. To change colors (Sandstone, Green, Orange, Pastels…) and complications, open Mobvoi Health → Device → Watch Faces → Customize.</string>
+    <string name="share_chooser_title">Send watch face APK to…</string>
+    <string name="download_error">Could not download APK. Make sure the GitHub Release v1.0.0 is published.</string>
+    <string name="btn_watch_manager">Watch Manager APK</string>
+</resources>

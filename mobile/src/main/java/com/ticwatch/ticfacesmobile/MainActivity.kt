@@ -96,7 +96,7 @@ data class MobileFaceItem(
     val apkUrl: String,
 )
 
-private const val REPO_BASE = "https://github.com/cruizgaray/TicFaces/releases/download/v1.0.0"
+private const val REPO_BASE = "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0"
 private const val CATALOG_URL = "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/catalog.json"
 private const val MANAGER_APK_URL = "$REPO_BASE/manager-release.apk"
 

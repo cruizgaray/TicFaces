@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "updated": "2026-12-25",
   "faces": [
     {
@@ -71,6 +71,13 @@
       "name": "TicClassic",
       "subtitle": "Sunburst · 8 pastel colors",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticclassic-release.apk"
+    },
+    {
+      "id": "ticmahogany",
+      "packageName": "com.ticwatch.ticmahogany",
+      "name": "TicMahogany",
+      "subtitle": "Warm mahogany · 6 colors · 5 comp.",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticmahogany-release.apk"
     }
   ]
 }

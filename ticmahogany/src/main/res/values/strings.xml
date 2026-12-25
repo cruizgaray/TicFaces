@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicMahogany</string>
+    <string name="theme_color_label">Color</string>
+    <string name="color_mahogany">Caoba</string>
+    <string name="color_amber">Ámbar</string>
+    <string name="color_sage">Salvia</string>
+    <string name="color_sapphire">Zafiro</string>
+    <string name="color_rose">Rosa</string>
+    <string name="color_graphite">Grafito</string>
+    <string name="comp_top_left">Superior izquierda</string>
+    <string name="comp_top_right">Superior derecha</string>
+    <string name="comp_bottom_left">Inferior izquierda</string>
+    <string name="comp_bottom_right">Inferior derecha</string>
+    <string name="comp_bottom_event">Evento inferior</string>
+</resources>

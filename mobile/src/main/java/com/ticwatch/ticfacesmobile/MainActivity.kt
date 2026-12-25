@@ -115,6 +115,10 @@ private val DEFAULT_FACES = listOf(
     MobileFaceItem("ticsplit", "com.ticwatch.ticsplit", "TicSplit", "Split panel · Orange/Bronze", "$REPO_BASE/ticsplit-release.apk"),
     MobileFaceItem("ticultra", "com.ticwatch.ticultra", "TicUltra", "Tactical hybrid · Orange", "$REPO_BASE/ticultra-release.apk"),
     MobileFaceItem("ticclassic", "com.ticwatch.ticclassic", "TicClassic", "Sunburst · 8 pastel colors", "$REPO_BASE/ticclassic-release.apk"),
+    MobileFaceItem("ticmahogany", "com.ticwatch.ticmahogany", "TicMahogany", "Warm mahogany · 6 colors · 5 comp.", "$REPO_BASE/ticmahogany-release.apk"),
+    MobileFaceItem("ticfield", "com.ticwatch.ticfield", "TicField", "Tactical analog · 3 subdials · 6 colors", "$REPO_BASE/ticfield-release.apk"),
+    MobileFaceItem("ticstreet", "com.ticwatch.ticstreet", "TicStreet", "Industrial cream · Steps/Battery arcs", "$REPO_BASE/ticstreet-release.apk"),
+    MobileFaceItem("ticdune", "com.ticwatch.ticdune", "TicDune", "Sandstone desert · Pastel giant time", "$REPO_BASE/ticdune-release.apk"),
 )
 
 private val TicFacesColors = darkColorScheme(
@@ -715,6 +719,10 @@ private fun previewDrawableFor(id: String): Int = when (id) {
     "ticsplit" -> R.drawable.preview_ticsplit
     "ticultra" -> R.drawable.preview_ticultra
     "ticclassic" -> R.drawable.preview_ticclassic
+    "ticmahogany" -> R.drawable.preview_ticmahogany
+    "ticfield" -> R.drawable.preview_ticfield
+    "ticstreet" -> R.drawable.preview_ticstreet
+    "ticdune" -> R.drawable.preview_ticdune
     else -> 0
 }
 

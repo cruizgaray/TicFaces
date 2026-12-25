@@ -1,7 +1,7 @@
 # TicFaces — 10 Carátulas WFF + Gestor Móvil y Reloj (Wear OS 4)
 
 Colección gratuita y de código abierto de **10 carátulas Watch Face Format (WFF v1)** de ultrabajo consumo para **TicWatch Pro 5**, **TicWatch Atlas** y relojes Wear OS 4, acompañada de:
-* **`TicFaces Mobile` (`mobile-release.apk`)**: app Android para el teléfono con galería visual, sincronización desde GitHub y botón **"Enviar APK"** (para instalar vía *Bugjaeger* o *Wear Installer 2*).
+* **`TicFaces Mobile` (`mobile-release.apk` v1.1.0)**: app Android para el teléfono con galería visual, sincronización desde GitHub, **mini-cliente ADB Wi-Fi integrado** (`dadb`, puerto `5555`) y botón **"Enviar APK"** (respaldo para *Bugjaeger* o *Wear Installer 2* en puertos TLS).
 * **`TicFaces Watch Manager` (`manager-release.apk`)**: app ligera para el reloj que lista las carátulas instaladas y abre el selector nativo en 1 toque.
 
 > **Aviso:** Proyecto comunitario sin fines de lucro (licencia MIT), no afiliado con Mobvoi ni Google.
@@ -31,9 +31,10 @@ Desde el reloj (mantener pulsado → **Personalizar**) **o desde el celular** en
 ---
 
 ## Cómo instalar
-### Opción 1: Desde el celular (con `TicFaces Mobile`)
+### Opción 1: Desde el celular (con `TicFaces Mobile` v1.1.0)
 1. Instala **`mobile-release.apk`** en tu teléfono Android.
-2. Pulsa **"Enviar APK"** en cualquier carátula y compártela con **Bugjaeger** o **Wear Installer 2** hacia tu reloj por Wi-Fi.
+2. **Instalación directa (ADB Wi-Fi integrado):** si habilitaste el puerto TCP/IP `5555` en tu reloj (`adb tcpip 5555`), pulsa **"ADB Wi-Fi"**, ingresa la IP del reloj y pulsa **"Instalar"** en cualquier carátula (acepta el aviso de depuración en el reloj la primera vez).
+3. **Alternativa sin PC (TLS):** pulsa **"Enviar APK"** (o el icono de compartir) en cualquier carátula y compártela con **Bugjaeger** o **Wear Installer 2**.
 
 ### Opción 2: Desde PC por Wi-Fi (`adb`)
 ```powershell

@@ -1,2 +1,5 @@
 -keepattributes *Annotation*, Signature
 -dontwarn org.json.**
+-dontwarn javax.annotation.**
+-dontwarn okio.**
+-keep class dadb.** { *; }

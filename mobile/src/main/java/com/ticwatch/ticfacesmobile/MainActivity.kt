@@ -8,6 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,11 +28,16 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Watch
+import androidx.compose.material.icons.rounded.Wifi
+import androidx.compose.material.icons.rounded.WifiOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -39,10 +45,13 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -64,6 +73,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -133,13 +143,19 @@ private fun TicFacesMobileApp() {
 
     var faces by remember { mutableStateOf(DEFAULT_FACES) }
     var isRefreshing by remember { mutableStateOf(false) }
-    var downloadingId by remember { mutableStateOf<String?>(null) }
+    var busyId by remember { mutableStateOf<String?>(null) }
+    var busyLabel by remember { mutableStateOf<String?>(null) }
     var showGuide by remember { mutableStateOf(false) }
+    var showAdbDialog by remember { mutableStateOf(false) }
+    var adbConfig by remember { mutableStateOf(AdbWifiInstaller.loadConfig(context)) }
+
     val localStatus = stringResource(R.string.status_local, faces.size)
     val offlineStatus = stringResource(R.string.status_offline)
     var statusText by remember { mutableStateOf(localStatus) }
     val downloadErr = stringResource(R.string.download_error)
     val chooserTitle = stringResource(R.string.share_chooser_title)
+    val downloadingText = stringResource(R.string.btn_downloading)
+    val installingText = stringResource(R.string.btn_installing)
 
     val triggerRefresh: () -> Unit = {
         scope.launch {
@@ -157,13 +173,45 @@ private fun TicFacesMobileApp() {
 
     val downloadAndShare: (String, String, String) -> Unit = { id, fileName, url ->
         scope.launch {
-            downloadingId = id
+            busyId = id
+            busyLabel = downloadingText
             val file = downloadApkToCache(context, fileName, url)
-            downloadingId = null
+            busyId = null
+            busyLabel = null
             if (file != null) {
                 shareApk(context, file, chooserTitle)
             } else {
                 Toast.makeText(context, downloadErr, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    val downloadAndInstallAdb: (String, String, String) -> Unit = { id, fileName, url ->
+        if (!adbConfig.isConfigured) {
+            showAdbDialog = true
+        } else {
+            scope.launch {
+                busyId = id
+                busyLabel = downloadingText
+                val file = downloadApkToCache(context, fileName, url)
+                if (file == null) {
+                    busyId = null
+                    busyLabel = null
+                    Toast.makeText(context, downloadErr, Toast.LENGTH_LONG).show()
+                    return@launch
+                }
+                busyLabel = installingText
+                val result = AdbWifiInstaller.installApk(context, adbConfig.host, adbConfig.port, file)
+                busyId = null
+                busyLabel = null
+                when (result) {
+                    is AdbResult.Success -> {
+                        Toast.makeText(context, result.message, Toast.LENGTH_SHORT).show()
+                    }
+                    is AdbResult.Error -> {
+                        Toast.makeText(context, result.message, Toast.LENGTH_LONG).show()
+                    }
+                }
             }
         }
     }
@@ -191,6 +239,13 @@ private fun TicFacesMobileApp() {
                     }
                 },
                 actions = {
+                    IconButton(onClick = { showAdbDialog = true }) {
+                        Icon(
+                            imageVector = if (adbConfig.isConfigured) Icons.Rounded.Wifi else Icons.Rounded.WifiOff,
+                            contentDescription = stringResource(R.string.adb_title),
+                            tint = if (adbConfig.isConfigured) Color(0xFF34D399) else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     IconButton(onClick = { showGuide = true }) {
                         Icon(
                             imageVector = Icons.Rounded.Info,
@@ -227,43 +282,90 @@ private fun TicFacesMobileApp() {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(span = { GridItemSpan(2) }) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    OutlinedButton(
-                        onClick = { showGuide = true },
-                        modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(14.dp),
-                    ) {
-                        Icon(Icons.Rounded.Info, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.btn_guide), maxLines = 1, fontSize = 12.sp)
-                    }
-                    Button(
-                        onClick = {
-                            if (downloadingId == null) {
-                                downloadAndShare("manager", "TicFaces-WatchManager.apk", MANAGER_APK_URL)
-                            }
-                        },
-                        modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF1F3B31),
-                            contentColor = Color(0xFF6EE7B7),
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Card(
+                        colors = CardDefaults.cardColors(
+                            containerColor = if (adbConfig.isConfigured) Color(0xFF132620) else MaterialTheme.colorScheme.surface,
                         ),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { showAdbDialog = true },
                     ) {
-                        if (downloadingId == "manager") {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(14.dp),
-                                strokeWidth = 2.dp,
-                                color = Color(0xFF6EE7B7),
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Icon(
+                                imageVector = if (adbConfig.isConfigured) Icons.Rounded.CheckCircle else Icons.Rounded.Wifi,
+                                contentDescription = null,
+                                tint = if (adbConfig.isConfigured) Color(0xFF34D399) else MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(18.dp),
                             )
-                        } else {
-                            Icon(Icons.Rounded.Watch, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Text(
+                                text = if (adbConfig.isConfigured) {
+                                    stringResource(R.string.adb_banner_set, adbConfig.display)
+                                } else {
+                                    stringResource(R.string.adb_banner_unset)
+                                },
+                                color = if (adbConfig.isConfigured) Color(0xFF6EE7B7) else MaterialTheme.colorScheme.onSurface,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Medium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
-                        Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.btn_watch_manager), maxLines = 1, fontSize = 12.sp)
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        OutlinedButton(
+                            onClick = { showGuide = true },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(14.dp),
+                        ) {
+                            Icon(Icons.Rounded.Info, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.btn_guide), maxLines = 1, fontSize = 12.sp)
+                        }
+                        Button(
+                            onClick = {
+                                if (busyId == null) {
+                                    if (adbConfig.isConfigured) {
+                                        downloadAndInstallAdb("manager", "TicFaces-WatchManager.apk", MANAGER_APK_URL)
+                                    } else {
+                                        downloadAndShare("manager", "TicFaces-WatchManager.apk", MANAGER_APK_URL)
+                                    }
+                                }
+                            },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color(0xFF1F3B31),
+                                contentColor = Color(0xFF6EE7B7),
+                            ),
+                        ) {
+                            if (busyId == "manager") {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(14.dp),
+                                    strokeWidth = 2.dp,
+                                    color = Color(0xFF6EE7B7),
+                                )
+                            } else {
+                                Icon(Icons.Rounded.Watch, contentDescription = null, modifier = Modifier.size(16.dp))
+                            }
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = if (busyId == "manager") busyLabel.orEmpty() else stringResource(R.string.btn_watch_manager),
+                                maxLines = 1,
+                                fontSize = 12.sp,
+                            )
+                        }
                     }
                 }
             }
@@ -271,15 +373,39 @@ private fun TicFacesMobileApp() {
             items(items = faces, key = { it.id }) { face ->
                 FaceGalleryCard(
                     item = face,
-                    isDownloading = downloadingId == face.id,
+                    adbEnabled = adbConfig.isConfigured,
+                    isBusy = busyId == face.id,
+                    busyText = busyLabel,
+                    onInstallClick = {
+                        if (busyId == null) {
+                            downloadAndInstallAdb(face.id, "${face.id}-release.apk", face.apkUrl)
+                        }
+                    },
                     onSendClick = {
-                        if (downloadingId == null) {
+                        if (busyId == null) {
                             downloadAndShare(face.id, "${face.id}-release.apk", face.apkUrl)
                         }
                     },
                 )
             }
         }
+    }
+
+    if (showAdbDialog) {
+        AdbWifiDialog(
+            initialConfig = adbConfig,
+            onDismiss = { showAdbDialog = false },
+            onSave = { host, port ->
+                AdbWifiInstaller.saveConfig(context, host, port)
+                adbConfig = AdbConfig(host.trim(), port)
+                showAdbDialog = false
+            },
+            onClear = {
+                AdbWifiInstaller.clearConfig(context)
+                adbConfig = AdbConfig()
+                showAdbDialog = false
+            },
+        )
     }
 
     if (showGuide) {
@@ -297,8 +423,8 @@ private fun TicFacesMobileApp() {
                 Text(
                     text = stringResource(R.string.guide_body),
                     color = MaterialTheme.colorScheme.onSurface,
-                    fontSize = 14.sp,
-                    lineHeight = 20.sp,
+                    fontSize = 13.sp,
+                    lineHeight = 19.sp,
                 )
             },
             confirmButton = {
@@ -311,9 +437,151 @@ private fun TicFacesMobileApp() {
 }
 
 @Composable
+private fun AdbWifiDialog(
+    initialConfig: AdbConfig,
+    onDismiss: () -> Unit,
+    onSave: (String, Int) -> Unit,
+    onClear: () -> Unit,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var hostInput by remember { mutableStateOf(initialConfig.host) }
+    var portInput by remember { mutableStateOf(initialConfig.port.toString()) }
+    var isTesting by remember { mutableStateOf(false) }
+    var testMessage by remember { mutableStateOf<String?>(null) }
+    var testOk by remember { mutableStateOf(false) }
+
+    val testingText = stringResource(R.string.adb_testing)
+    val invalidText = stringResource(R.string.adb_err_invalid)
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surface,
+        title = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(Icons.Rounded.Wifi, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Text(
+                    text = stringResource(R.string.adb_title),
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = hostInput,
+                        onValueChange = { hostInput = it },
+                        label = { Text(stringResource(R.string.adb_host_label), fontSize = 12.sp) },
+                        placeholder = { Text(stringResource(R.string.adb_host_placeholder), fontSize = 12.sp) },
+                        singleLine = true,
+                        modifier = Modifier.weight(1.8f),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+                    )
+                    OutlinedTextField(
+                        value = portInput,
+                        onValueChange = { portInput = it.filter { ch -> ch.isDigit() }.take(5) },
+                        label = { Text(stringResource(R.string.adb_port_label), fontSize = 12.sp) },
+                        singleLine = true,
+                        modifier = Modifier.weight(1f),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    )
+                }
+
+                if (testMessage != null) {
+                    Text(
+                        text = testMessage.orEmpty(),
+                        fontSize = 12.sp,
+                        lineHeight = 16.sp,
+                        color = if (testOk) Color(0xFF34D399) else Color(0xFFFCA5A5),
+                    )
+                }
+
+                Text(
+                    text = stringResource(R.string.adb_note),
+                    fontSize = 11.sp,
+                    lineHeight = 15.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        },
+        confirmButton = {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                TextButton(
+                    enabled = !isTesting,
+                    onClick = {
+                        val port = portInput.toIntOrNull() ?: -1
+                        if (hostInput.isBlank() || port !in 1..65535) {
+                            testOk = false
+                            testMessage = invalidText
+                            return@TextButton
+                        }
+                        scope.launch {
+                            isTesting = true
+                            testOk = false
+                            testMessage = testingText
+                            val res = AdbWifiInstaller.testConnection(context, hostInput, port)
+                            when (res) {
+                                is AdbResult.Success -> {
+                                    testOk = true
+                                    testMessage = res.message
+                                }
+                                is AdbResult.Error -> {
+                                    testOk = false
+                                    testMessage = res.message
+                                }
+                            }
+                            isTesting = false
+                        }
+                    },
+                ) {
+                    if (isTesting) {
+                        CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+                    } else {
+                        Text(stringResource(R.string.adb_btn_test))
+                    }
+                }
+                Button(
+                    enabled = !isTesting,
+                    onClick = {
+                        val port = portInput.toIntOrNull() ?: -1
+                        if (hostInput.isBlank() || port !in 1..65535) {
+                            testOk = false
+                            testMessage = invalidText
+                            return@Button
+                        }
+                        onSave(hostInput, port)
+                    },
+                ) {
+                    Text(stringResource(R.string.adb_btn_save))
+                }
+            }
+        },
+        dismissButton = {
+            if (initialConfig.isConfigured) {
+                TextButton(onClick = onClear) {
+                    Text(stringResource(R.string.adb_btn_clear), color = Color(0xFFFCA5A5))
+                }
+            } else {
+                TextButton(onClick = onDismiss) {
+                    Text(stringResource(R.string.btn_close))
+                }
+            }
+        },
+    )
+}
+
+@Composable
 private fun FaceGalleryCard(
     item: MobileFaceItem,
-    isDownloading: Boolean,
+    adbEnabled: Boolean,
+    isBusy: Boolean,
+    busyText: String?,
+    onInstallClick: () -> Unit,
     onSendClick: () -> Unit,
 ) {
     val previewRes = previewDrawableFor(item.id)
@@ -367,23 +635,57 @@ private fun FaceGalleryCard(
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(10.dp))
-            Button(
-                onClick = onSendClick,
-                enabled = !isDownloading,
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                contentPadding = PaddingValues(vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (isDownloading) {
-                    CircularProgressIndicator(
+                Button(
+                    onClick = if (adbEnabled) onInstallClick else onSendClick,
+                    enabled = !isBusy,
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(12.dp),
+                    contentPadding = PaddingValues(vertical = 8.dp, horizontal = 6.dp),
+                ) {
+                    if (isBusy) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(14.dp),
+                            strokeWidth = 2.dp,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                        )
+                        if (!busyText.isNullOrEmpty()) {
+                            Spacer(Modifier.width(4.dp))
+                            Text(busyText, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    } else {
+                        Icon(
+                            imageVector = if (adbEnabled) Icons.Rounded.Wifi else Icons.Rounded.Download,
+                            contentDescription = null,
+                            modifier = Modifier.size(14.dp),
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Text(
+                            text = stringResource(if (adbEnabled) R.string.btn_install_adb else R.string.btn_send_apk),
+                            fontSize = 11.sp,
+                            maxLines = 1,
+                        )
+                    }
+                }
+                FilledTonalIconButton(
+                    onClick = if (adbEnabled) onSendClick else onInstallClick,
+                    enabled = !isBusy,
+                    modifier = Modifier.size(36.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = IconButtonDefaults.filledTonalIconButtonColors(
+                        containerColor = Color(0xFF232936),
+                        contentColor = MaterialTheme.colorScheme.primary,
+                    ),
+                ) {
+                    Icon(
+                        imageVector = if (adbEnabled) Icons.Rounded.Share else Icons.Rounded.Wifi,
+                        contentDescription = stringResource(if (adbEnabled) R.string.btn_send_apk else R.string.adb_title),
                         modifier = Modifier.size(16.dp),
-                        strokeWidth = 2.dp,
-                        color = MaterialTheme.colorScheme.onPrimary,
                     )
-                } else {
-                    Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.btn_send_apk), fontSize = 12.sp)
                 }
             }
         }

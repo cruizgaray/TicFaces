@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "updated": "2026-12-25",
   "faces": [
     {
@@ -99,6 +99,13 @@
       "name": "TicDune",
       "subtitle": "Sandstone desert · Pastel giant time",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticdune-release.apk"
+    },
+    {
+      "id": "ticmisti",
+      "packageName": "com.ticwatch.ticmisti",
+      "name": "TicMisti",
+      "subtitle": "El Misti Arequipa · XL stacked · 6 colors",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticmisti-release.apk"
     }
   ]
 }

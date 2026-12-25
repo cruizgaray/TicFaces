@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicMisti</string>
+    <string name="theme_color_label">Colores</string>
+    <string name="color_sillar">Sillar</string>
+    <string name="color_sunset">Ocaso</string>
+    <string name="color_snow">Nevado</string>
+    <string name="color_andino">Andino</string>
+    <string name="color_lavender">Lavanda</string>
+    <string name="color_gold">Oro</string>
+    <string name="comp_left">Inferior izquierda</string>
+    <string name="comp_right">Inferior derecha</string>
+</resources>

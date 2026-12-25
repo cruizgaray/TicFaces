@@ -3,6 +3,8 @@ package com.ticwatch.ticfacesmobile
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
@@ -63,6 +65,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -72,6 +75,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -98,10 +102,12 @@ data class MobileFaceItem(
     val name: String,
     val subtitle: String,
     val apkUrl: String,
+    val previewUrl: String = "",
 )
 
 private const val REPO_BASE = "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0"
-private const val CATALOG_URL = "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/catalog.json"
+private const val RAW_REPO_BASE = "https://raw.githubusercontent.com/cruizgaray/TicFaces/main"
+private const val CATALOG_URL = "$RAW_REPO_BASE/catalog.json"
 private const val MANAGER_APK_URL = "$REPO_BASE/manager-release.apk"
 
 private val DEFAULT_FACES = listOf(
@@ -601,7 +607,17 @@ private fun FaceGalleryCard(
     onInstallClick: () -> Unit,
     onSendClick: () -> Unit,
 ) {
+    val context = LocalContext.current
     val previewRes = previewDrawableFor(item.id)
+    var remoteBitmap by remember(item.id, item.previewUrl) { mutableStateOf<Bitmap?>(null) }
+    LaunchedEffect(item.id, item.previewUrl, previewRes) {
+        if (previewRes == 0 && item.id.isNotBlank()) {
+            val url = item.previewUrl.ifBlank {
+                "$RAW_REPO_BASE/${item.id}/src/main/res/drawable-nodpi/preview.png"
+            }
+            remoteBitmap = loadOrFetchPreviewBitmap(context, item.id, url)
+        }
+    }
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         shape = RoundedCornerShape(20.dp),
@@ -619,20 +635,31 @@ private fun FaceGalleryCard(
                     .background(Color.Black),
                 contentAlignment = Alignment.Center,
             ) {
-                if (previewRes != 0) {
-                    Image(
-                        painter = painterResource(previewRes),
-                        contentDescription = item.name,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                } else {
-                    Icon(
-                        imageVector = Icons.Rounded.Watch,
-                        contentDescription = item.name,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(44.dp),
-                    )
+                when {
+                    previewRes != 0 -> {
+                        Image(
+                            painter = painterResource(previewRes),
+                            contentDescription = item.name,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                    remoteBitmap != null -> {
+                        Image(
+                            bitmap = remoteBitmap!!.asImageBitmap(),
+                            contentDescription = item.name,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                    else -> {
+                        Icon(
+                            imageVector = Icons.Rounded.Watch,
+                            contentDescription = item.name,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(44.dp),
+                        )
+                    }
                 }
             }
             Spacer(Modifier.height(10.dp))
@@ -742,17 +769,53 @@ private suspend fun fetchCatalog(): List<MobileFaceItem>? = withContext(Dispatch
         buildList {
             for (i in 0 until arr.length()) {
                 val obj = arr.optJSONObject(i) ?: continue
+                val id = obj.optString("id")
                 add(
                     MobileFaceItem(
-                        id = obj.optString("id"),
+                        id = id,
                         packageName = obj.optString("packageName"),
                         name = obj.optString("name"),
                         subtitle = obj.optString("subtitle"),
                         apkUrl = obj.optString("apkUrl"),
+                        previewUrl = obj.optString("previewUrl").ifBlank {
+                            if (id.isNotBlank()) "$RAW_REPO_BASE/$id/src/main/res/drawable-nodpi/preview.png" else ""
+                        },
                     )
                 )
             }
         }
+    } catch (_: Exception) {
+        null
+    } finally {
+        conn?.disconnect()
+    }
+}
+
+private suspend fun loadOrFetchPreviewBitmap(
+    context: Context,
+    faceId: String,
+    previewUrl: String,
+): Bitmap? = withContext(Dispatchers.IO) {
+    val safeId = faceId.replace(Regex("[^a-zA-Z0-9_-]"), "")
+    if (safeId.isBlank()) return@withContext null
+    val cacheDir = File(context.cacheDir, "previews").apply { mkdirs() }
+    val cacheFile = File(cacheDir, "$safeId.png")
+    if (cacheFile.exists() && cacheFile.length() > 0L) {
+        BitmapFactory.decodeFile(cacheFile.absolutePath)?.let { return@withContext it }
+    }
+    var conn: HttpURLConnection? = null
+    try {
+        conn = (URL(previewUrl).openConnection() as HttpURLConnection).apply {
+            requestMethod = "GET"
+            connectTimeout = 8_000
+            readTimeout = 10_000
+            instanceFollowRedirects = true
+        }
+        if (conn.responseCode !in 200..299) return@withContext null
+        val bytes = conn.inputStream.use { it.readBytes() }
+        val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return@withContext null
+        cacheFile.writeBytes(bytes)
+        bmp
     } catch (_: Exception) {
         null
     } finally {

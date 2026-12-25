@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="ANALOG" />
+    <Metadata key="PREVIEW_TIME" value="10:34:10" />
+
+    <UserConfigurations>
+        <ColorConfiguration id="themeColor" displayName="theme_color_label" defaultValue="crimson">
+            <!-- 0: hour hand fill | 1: second hand needle | 2: progress arc fill -->
+            <ColorOption id="crimson" displayName="color_crimson" colors="#FFCC1010 #FFE01212 #FF0E0E0E" />
+            <ColorOption id="orange" displayName="color_orange" colors="#FFEA580C #FFF97316 #FF0E0E0E" />
+            <ColorOption id="cobalt" displayName="color_cobalt" colors="#FF1D4ED8 #FF3B82F6 #FF0E0E0E" />
+            <ColorOption id="emerald" displayName="color_emerald" colors="#FF047857 #FF10B981 #FF0E0E0E" />
+            <ColorOption id="amber" displayName="color_amber" colors="#FFD97706 #FFF59E0B #FF0E0E0E" />
+            <ColorOption id="black" displayName="color_black" colors="#FF1E1E1E #FFCC1010 #FF0E0E0E" />
+        </ColorConfiguration>
+    </UserConfigurations>
+
+    <Scene backgroundColor="#FF000000">
+        <!-- Esfera crema industrial con numerales 12/3/6/9, remaches, tornillos y pistas grises -->
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="dial_bg" />
+        </PartImage>
+
+        <!-- Barra curva superior derecha: PROGRESO DE PASOS (17° -> 74°) -->
+        <PartDraw x="0" y="0" width="450" height="450" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Arc centerX="225" centerY="225" width="396" height="396"
+                startAngle="17" endAngle="17 + ([STEP_PERCENT] * 0.57)" direction="CLOCKWISE">
+                <Stroke color="[CONFIGURATION.themeColor.2]" thickness="17" cap="ROUND" />
+            </Arc>
+        </PartDraw>
+
+        <!-- Barra curva inferior izquierda: BATERÍA (251° -> 194°) -->
+        <PartDraw x="0" y="0" width="450" height="450" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Arc centerX="225" centerY="225" width="396" height="396"
+                startAngle="251" endAngle="251 - ([BATTERY_PERCENT] * 0.57)" direction="COUNTER_CLOCKWISE">
+                <Stroke color="[CONFIGURATION.themeColor.2]" thickness="17" cap="ROUND" />
+            </Arc>
+        </PartDraw>
+
+        <!-- Círculo inferior derecho: DÍA DEL MES -->
+        <PartText x="312" y="324" width="72" height="48" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER">
+                <Font family="roboto_black" size="38" weight="BOLD" color="#FF0E0E0E">
+                    <Template>%s<Parameter expression="[DAY]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- Manecillas analógicas industriales -->
+        <AnalogClock x="0" y="0" width="450" height="450">
+            <HourHand resource="hand_hour_fill" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5"
+                tintColor="[CONFIGURATION.themeColor.0]">
+                <Variant mode="AMBIENT" target="alpha" value="180" />
+            </HourHand>
+            <HourHand resource="hand_hour_border" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+                <Variant mode="AMBIENT" target="alpha" value="180" />
+            </HourHand>
+            <MinuteHand resource="hand_minute" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+                <Variant mode="AMBIENT" target="alpha" value="200" />
+            </MinuteHand>
+            <SecondHand resource="hand_second_tip" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5"
+                tintColor="[CONFIGURATION.themeColor.1]">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Sweep frequency="15" />
+            </SecondHand>
+            <SecondHand resource="hand_second_pin" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Sweep frequency="15" />
+            </SecondHand>
+        </AnalogClock>
+    </Scene>
+</WatchFace>

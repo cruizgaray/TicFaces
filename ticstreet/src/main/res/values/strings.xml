@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicStreet</string>
+    <string name="theme_color_label">Acento</string>
+    <string name="color_crimson">Rojo</string>
+    <string name="color_orange">Naranja</string>
+    <string name="color_cobalt">Cobalto</string>
+    <string name="color_emerald">Esmeralda</string>
+    <string name="color_amber">Ámbar</string>
+    <string name="color_black">Negro</string>
+</resources>

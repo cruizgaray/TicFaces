@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "updated": "2026-12-25",
   "faces": [
     {
@@ -85,6 +85,13 @@
       "name": "TicField",
       "subtitle": "Tactical analog · 3 subdials · 6 colors",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticfield-release.apk"
+    },
+    {
+      "id": "ticstreet",
+      "packageName": "com.ticwatch.ticstreet",
+      "name": "TicStreet",
+      "subtitle": "Industrial cream · Steps/Battery arcs",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticstreet-release.apk"
     }
   ]
 }

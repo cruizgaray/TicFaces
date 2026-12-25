@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicField</string>
+    <string name="theme_color_label">Acento</string>
+    <string name="color_orange">Naranja</string>
+    <string name="color_amber">Ámbar</string>
+    <string name="color_red">Carmesí</string>
+    <string name="color_cyan">Cian</string>
+    <string name="color_green">Verde táctico</string>
+    <string name="color_titanium">Titanio</string>
+    <string name="comp_right_subdial">Subesfera derecha</string>
+    <string name="comp_bottom_subdial">Subesfera inferior</string>
+</resources>

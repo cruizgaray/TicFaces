@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="ANALOG" />
+    <Metadata key="PREVIEW_TIME" value="08:21:00" />
+
+    <UserConfigurations>
+        <ColorConfiguration id="themeColor" displayName="theme_color_label" defaultValue="orange">
+            <!-- 0: primary accent | 1: bright accent | 2: titanium light | 3: titanium muted -->
+            <ColorOption id="orange" displayName="color_orange" colors="#FFEA6A0E #FFF57A18 #FFE0D2BE #FFCDBBA2" />
+            <ColorOption id="amber" displayName="color_amber" colors="#FFD97706 #FFF59E0B #FFF3E8D2 #FFD4C2A5" />
+            <ColorOption id="red" displayName="color_red" colors="#FFDC2626 #FFEF4444 #FFE6DDD8 #FFCBBAB2" />
+            <ColorOption id="cyan" displayName="color_cyan" colors="#FF0891B2 #FF22D3EE #FFDCF2F7 #FFB4D1D9" />
+            <ColorOption id="green" displayName="color_green" colors="#FF16A34A #FF22C55E #FFDCEFE2 #FFB6CFC0" />
+            <ColorOption id="titanium" displayName="color_titanium" colors="#FFB5A48B #FFD4C5AF #FFECE4D8 #FFC4B6A1" />
+        </ColorConfiguration>
+    </UserConfigurations>
+
+    <Scene backgroundColor="#FF000000">
+        <!-- Esfera base metálica + marcas + subesferas + pista gris de pasos -->
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="110" />
+            <Image resource="dial_bg" />
+        </PartImage>
+
+        <!-- Capa de acento (barras dobles 12/6 + numeral 12 con doble contorno) -->
+        <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="[CONFIGURATION.themeColor.0]">
+            <Variant mode="AMBIENT" target="alpha" value="125" />
+            <Image resource="dial_accent" />
+        </PartImage>
+
+        <!-- SUBESFERA IZQUIERDA (128, 178): Indicador giratorio del día + fecha -->
+        <PartImage x="58" y="108" width="140" height="140" pivotX="0.5" pivotY="0.5"
+            angle="([DAY_OF_WEEK] - 1) * 51.43" alpha="255" tintColor="[CONFIGURATION.themeColor.1]">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="day_pointer" />
+        </PartImage>
+
+        <PartText x="88" y="152" width="80" height="32" alpha="250">
+            <Variant mode="AMBIENT" target="alpha" value="150" />
+            <Text align="CENTER">
+                <Font family="barlow_condensed_bold" size="27" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
+                    <Template>%s<Parameter expression="[DAY]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+
+        <PartText x="88" y="180" width="80" height="24" alpha="235">
+            <Variant mode="AMBIENT" target="alpha" value="120" />
+            <Text align="CENTER">
+                <Font family="barlow_condensed_bold" size="19" weight="BOLD" color="[CONFIGURATION.themeColor.3]">
+                    <Upper>
+                        <Template>%s<Parameter expression="[MONTH_S]" /></Template>
+                    </Upper>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- SUBESFERA INFERIOR (225, 316): Arco segmentado vivo de progreso de pasos -->
+        <PartDraw x="155" y="246" width="140" height="140" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Arc centerX="70" centerY="70" width="103" height="103"
+                startAngle="-132" endAngle="-132 + ([STEP_PERCENT] * 2.64)" direction="CLOCKWISE">
+                <Stroke color="[CONFIGURATION.themeColor.1]" thickness="13" cap="BUTT" />
+            </Arc>
+        </PartDraw>
+
+        <!-- Máscara con 20 ventanas para lograr el efecto segmentado nítido -->
+        <PartImage x="155" y="246" width="140" height="140" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="step_mask" />
+        </PartImage>
+
+        <!-- SLOT 2: SUBESFERA INFERIOR (Pasos por defecto, editable) -->
+        <ComplicationSlot slotId="2" name="comp_bottom_subdial" displayName="comp_bottom_subdial"
+            x="156" y="247" width="138" height="138"
+            supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE EMPTY">
+            <BoundingOval x="0" y="0" width="138" height="138" />
+            <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" />
+
+            <Complication type="SHORT_TEXT">
+                <PartText x="24" y="50" width="90" height="32" alpha="250">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="barlow_condensed_bold" size="27" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartImage x="57" y="90" width="24" height="24" alpha="235">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="ic_walker" />
+                </PartImage>
+            </Complication>
+
+            <Complication type="RANGED_VALUE">
+                <PartText x="24" y="50" width="90" height="32" alpha="250">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="barlow_condensed_bold" size="27" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartImage x="57" y="90" width="24" height="24" alpha="235" tintColor="[CONFIGURATION.themeColor.3]">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="53" y="53" width="32" height="32" alpha="235" tintColor="[CONFIGURATION.themeColor.1]">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- SLOT 1: SUBESFERA DERECHA (Batería por defecto; ideal para asignar Clima, HR, UV, etc.) -->
+        <ComplicationSlot slotId="1" name="comp_right_subdial" displayName="comp_right_subdial"
+            x="253" y="109" width="138" height="138"
+            supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+            <BoundingOval x="0" y="0" width="138" height="138" />
+            <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="SHORT_TEXT" />
+
+            <Complication type="SHORT_TEXT">
+                <PartText x="24" y="20" width="90" height="32" alpha="250">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="barlow_condensed_bold" size="26" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartImage x="53" y="53" width="32" height="32" alpha="250" tintColor="[CONFIGURATION.themeColor.1]">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+                <PartText x="24" y="90" width="90" height="24" alpha="225">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="barlow_condensed_bold" size="18" weight="BOLD" color="[CONFIGURATION.themeColor.3]">
+                            <Upper>
+                                <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                            </Upper>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+
+            <Complication type="RANGED_VALUE">
+                <PartText x="24" y="20" width="90" height="32" alpha="250">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="barlow_condensed_bold" size="26" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartImage x="53" y="53" width="32" height="32" alpha="250" tintColor="[CONFIGURATION.themeColor.1]">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+                <PartText x="24" y="90" width="90" height="24" alpha="225">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="barlow_condensed_bold" size="18" weight="BOLD" color="[CONFIGURATION.themeColor.3]">
+                            <Upper>
+                                <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                            </Upper>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="51" y="51" width="36" height="36" alpha="240" tintColor="[CONFIGURATION.themeColor.1]">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="51" y="51" width="36" height="36" alpha="240">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- MANECILLAS ANALÓGICAS TÁCTICAS -->
+        <AnalogClock x="0" y="0" width="450" height="450">
+            <HourHand resource="hand_hour" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+                <Variant mode="AMBIENT" target="alpha" value="185" />
+            </HourHand>
+            <MinuteHand resource="hand_minute" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+                <Variant mode="AMBIENT" target="alpha" value="185" />
+            </MinuteHand>
+            <SecondHand resource="hand_second_base" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Sweep frequency="15" />
+            </SecondHand>
+            <SecondHand resource="hand_second_tip" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5"
+                tintColor="[CONFIGURATION.themeColor.1]">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Sweep frequency="15" />
+            </SecondHand>
+        </AnalogClock>
+    </Scene>
+</WatchFace>

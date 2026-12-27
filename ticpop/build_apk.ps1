@@ -30,8 +30,8 @@ Write-Host "[2/4] Linking APK with aapt2..."
     --manifest (Join-Path $MainDir "AndroidManifest.xml") `
     --min-sdk-version 33 `
     --target-sdk-version 34 `
-    --version-code 1 `
-    --version-name "1.0.0" `
+    --version-code 2 `
+    --version-name "1.0.1" `
     --auto-add-overlay `
     $CompiledZip
 if ($LASTEXITCODE -ne 0) { throw "aapt2 link failed" }

@@ -5,95 +5,77 @@
 
     <UserConfigurations>
         <ColorConfiguration id="themeColor" displayName="theme_color_label" defaultValue="pop">
-            <!-- 0: H1 striped tint | 1: M1 striped tint | 2: H2 solid | 3: M2 solid | 4: right column text -->
-            <ColorOption id="pop" displayName="color_pop" colors="#FFFCFCFC #FF00B4F0 #FFFFD400 #FFF5006F #FFFFFFFF" />
-            <ColorOption id="sunset" displayName="color_sunset" colors="#FFFFF4E6 #FFF59E0B #FFFB7185 #FFEA580C #FFFFF4E6" />
-            <ColorOption id="sandstone" displayName="color_sandstone" colors="#FFF5E6D3 #FF86EFAC #FFE6C29F #FFD97706 #FFF5E6D3" />
-            <ColorOption id="neon" displayName="color_neon" colors="#FFFFFFFF #FF22D3EE #FFA3E635 #FFA855F7 #FFFFFFFF" />
-            <ColorOption id="pastel" displayName="color_pastel" colors="#FFFFFBF5 #FF93C5FD #FFFDE68A #FFF9A8D4 #FFFFFBF5" />
-            <ColorOption id="mono" displayName="color_mono" colors="#FFFFFFFF #FF94A3B8 #FFE2E8F0 #FF64748B #FFFFFFFF" />
+            <!-- 0: H1 striped & right column text | 1: M1 striped | 2: H2 solid | 3: M2 solid -->
+            <ColorOption id="pop" displayName="color_pop" colors="#FFFCFCFC #FF00B4F0 #FFFFD400 #FFF5006F" />
+            <ColorOption id="sunset" displayName="color_sunset" colors="#FFFFF4E6 #FFF59E0B #FFFB7185 #FFEA580C" />
+            <ColorOption id="sandstone" displayName="color_sandstone" colors="#FFF5E6D3 #FF86EFAC #FFE6C29F #FFD97706" />
+            <ColorOption id="neon" displayName="color_neon" colors="#FFFFFFFF #FF22D3EE #FFA3E635 #FFA855F7" />
+            <ColorOption id="pastel" displayName="color_pastel" colors="#FFFFFBF5 #FF93C5FD #FFFDE68A #FFF9A8D4" />
+            <ColorOption id="mono" displayName="color_mono" colors="#FFFFFFFF #FF94A3B8 #FFE2E8F0 #FF64748B" />
         </ColorConfiguration>
     </UserConfigurations>
 
     <Scene backgroundColor="#FF000000">
         <!-- CAPA TRASERA: M1 con rayas diagonales (decena de minutos 0..5) -->
-        <Condition>
-            <Expressions>
-                <Expression name="m1_0">[MINUTE] &lt; 10</Expression>
-                <Expression name="m1_1">[MINUTE] &gt;= 10 &amp;&amp; [MINUTE] &lt; 20</Expression>
-                <Expression name="m1_2">[MINUTE] &gt;= 20 &amp;&amp; [MINUTE] &lt; 30</Expression>
-                <Expression name="m1_3">[MINUTE] &gt;= 30 &amp;&amp; [MINUTE] &lt; 40</Expression>
-                <Expression name="m1_4">[MINUTE] &gt;= 40 &amp;&amp; [MINUTE] &lt; 50</Expression>
-                <Expression name="m1_5">[MINUTE] &gt;= 50</Expression>
-            </Expressions>
-            <Compare expression="m1_0">
-                <PartImage x="88" y="178" width="170" height="260" alpha="255" tintColor="[CONFIGURATION.themeColor.1]">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
-                    <Image resource="m1_0" />
-                </PartImage>
-            </Compare>
-            <Compare expression="m1_1">
-                <PartImage x="88" y="178" width="170" height="260" alpha="255" tintColor="[CONFIGURATION.themeColor.1]">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
-                    <Image resource="m1_1" />
-                </PartImage>
-            </Compare>
-            <Compare expression="m1_2">
-                <PartImage x="88" y="178" width="170" height="260" alpha="255" tintColor="[CONFIGURATION.themeColor.1]">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
-                    <Image resource="m1_2" />
-                </PartImage>
-            </Compare>
-            <Compare expression="m1_3">
-                <PartImage x="88" y="178" width="170" height="260" alpha="255" tintColor="[CONFIGURATION.themeColor.1]">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
-                    <Image resource="m1_3" />
-                </PartImage>
-            </Compare>
-            <Compare expression="m1_4">
-                <PartImage x="88" y="178" width="170" height="260" alpha="255" tintColor="[CONFIGURATION.themeColor.1]">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
-                    <Image resource="m1_4" />
-                </PartImage>
-            </Compare>
-            <Compare expression="m1_5">
-                <PartImage x="88" y="178" width="170" height="260" alpha="255" tintColor="[CONFIGURATION.themeColor.1]">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
-                    <Image resource="m1_5" />
-                </PartImage>
-            </Compare>
-        </Condition>
+        <PartImage x="88" y="178" width="170" height="260" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="([MINUTE] &lt; 10) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="m1_0" />
+        </PartImage>
+        <PartImage x="88" y="178" width="170" height="260" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="([MINUTE] &gt;= 10 &amp;&amp; [MINUTE] &lt; 20) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="m1_1" />
+        </PartImage>
+        <PartImage x="88" y="178" width="170" height="260" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="([MINUTE] &gt;= 20 &amp;&amp; [MINUTE] &lt; 30) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="m1_2" />
+        </PartImage>
+        <PartImage x="88" y="178" width="170" height="260" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="([MINUTE] &gt;= 30 &amp;&amp; [MINUTE] &lt; 40) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="m1_3" />
+        </PartImage>
+        <PartImage x="88" y="178" width="170" height="260" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="([MINUTE] &gt;= 40 &amp;&amp; [MINUTE] &lt; 50) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="m1_4" />
+        </PartImage>
+        <PartImage x="88" y="178" width="170" height="260" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="([MINUTE] &gt;= 50) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="m1_5" />
+        </PartImage>
 
         <!-- CAPA MEDIA: H1 con rayas diagonales (decena de horas 0..2) -->
-        <Condition>
-            <Expressions>
-                <Expression name="h1_0">[HOUR_0_23] &lt; 10</Expression>
-                <Expression name="h1_1">[HOUR_0_23] &gt;= 10 &amp;&amp; [HOUR_0_23] &lt; 20</Expression>
-                <Expression name="h1_2">[HOUR_0_23] &gt;= 20</Expression>
-            </Expressions>
-            <Compare expression="h1_0">
-                <PartImage x="20" y="38" width="170" height="260" alpha="255" tintColor="[CONFIGURATION.themeColor.0]">
-                    <Variant mode="AMBIENT" target="alpha" value="150" />
-                    <Image resource="h1_0" />
-                </PartImage>
-            </Compare>
-            <Compare expression="h1_1">
-                <PartImage x="20" y="38" width="170" height="260" alpha="255" tintColor="[CONFIGURATION.themeColor.0]">
-                    <Variant mode="AMBIENT" target="alpha" value="150" />
-                    <Image resource="h1_1" />
-                </PartImage>
-            </Compare>
-            <Compare expression="h1_2">
-                <PartImage x="20" y="38" width="170" height="260" alpha="255" tintColor="[CONFIGURATION.themeColor.0]">
-                    <Variant mode="AMBIENT" target="alpha" value="150" />
-                    <Image resource="h1_2" />
-                </PartImage>
-            </Compare>
-        </Condition>
+        <PartImage x="20" y="38" width="170" height="260" alpha="0" tintColor="[CONFIGURATION.themeColor.0]">
+            <Transform target="alpha" value="([HOUR_0_23] &lt; 10) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="h1_0" />
+        </PartImage>
+        <PartImage x="20" y="38" width="170" height="260" alpha="0" tintColor="[CONFIGURATION.themeColor.0]">
+            <Transform target="alpha" value="([HOUR_0_23] &gt;= 10 &amp;&amp; [HOUR_0_23] &lt; 20) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="h1_1" />
+        </PartImage>
+        <PartImage x="20" y="38" width="170" height="260" alpha="0" tintColor="[CONFIGURATION.themeColor.0]">
+            <Transform target="alpha" value="([HOUR_0_23] &gt;= 20) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="h1_2" />
+        </PartImage>
+
+        <!-- HORA DIGITAL LIMPIA PARA MODO ALWAYS-ON DISPLAY (AOD) -->
+        <DigitalClock x="45" y="130" width="360" height="190" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="155" />
+            <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="360" height="190">
+                <Font family="barlow_condensed_bold" size="148" weight="BOLD" color="[CONFIGURATION.themeColor.0]" />
+            </TimeText>
+        </DigitalClock>
 
         <!-- CAPA FRONTAL CENTRAL: H2 sólido (unidad de horas 0..9) -->
         <PartText x="132" y="24" width="184" height="300" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="155" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
             <Text align="CENTER">
                 <Font family="barlow_condensed_bold" size="296" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
                     <Template>%d<Parameter expression="[HOUR_0_23] % 10" /></Template>
@@ -103,7 +85,7 @@
 
         <!-- CAPA FRONTAL DERECHA: M2 sólido (unidad de minutos 0..9) -->
         <PartText x="234" y="138" width="160" height="276" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="155" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
             <Text align="CENTER">
                 <Font family="barlow_condensed_bold" size="272" weight="BOLD" color="[CONFIGURATION.themeColor.3]">
                     <Template>%d<Parameter expression="[MINUTE] % 10" /></Template>
@@ -122,7 +104,7 @@
                 <PartText x="0" y="4" width="84" height="30" alpha="245">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Text align="CENTER" ellipsis="TRUE" maxLines="1">
-                        <Font family="barlow_condensed_bold" size="21" weight="BOLD" color="[CONFIGURATION.themeColor.4]">
+                        <Font family="barlow_condensed_bold" size="21" weight="BOLD" color="[CONFIGURATION.themeColor.0]">
                             <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                         </Font>
                     </Text>
@@ -133,7 +115,7 @@
                 <PartText x="0" y="4" width="84" height="30" alpha="245">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Text align="CENTER" ellipsis="TRUE" maxLines="1">
-                        <Font family="barlow_condensed_bold" size="21" weight="BOLD" color="[CONFIGURATION.themeColor.4]">
+                        <Font family="barlow_condensed_bold" size="21" weight="BOLD" color="[CONFIGURATION.themeColor.0]">
                             <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                         </Font>
                     </Text>
@@ -141,7 +123,7 @@
             </Complication>
 
             <Complication type="MONOCHROMATIC_IMAGE">
-                <PartImage x="30" y="7" width="24" height="24" alpha="240" tintColor="[CONFIGURATION.themeColor.4]">
+                <PartImage x="30" y="7" width="24" height="24" alpha="240" tintColor="[CONFIGURATION.themeColor.0]">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                 </PartImage>
@@ -152,7 +134,7 @@
         <PartText x="342" y="194" width="84" height="28" alpha="240">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Text align="CENTER">
-                <Font family="barlow_condensed_bold" size="20" weight="BOLD" color="[CONFIGURATION.themeColor.4]">
+                <Font family="barlow_condensed_bold" size="20" weight="BOLD" color="[CONFIGURATION.themeColor.0]">
                     <Upper>
                         <Template>%s/%s<Parameter expression="[DAY]" /><Parameter expression="[DAY_OF_WEEK_S]" /></Template>
                     </Upper>
@@ -164,7 +146,7 @@
         <PartText x="342" y="224" width="84" height="28" alpha="240">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Text align="CENTER">
-                <Font family="barlow_condensed_bold" size="20" weight="BOLD" color="[CONFIGURATION.themeColor.4]">
+                <Font family="barlow_condensed_bold" size="20" weight="BOLD" color="[CONFIGURATION.themeColor.0]">
                     <Template>S/%d<Parameter expression="[STEP_COUNT]" /></Template>
                 </Font>
             </Text>
@@ -174,13 +156,13 @@
         <PartText x="342" y="254" width="84" height="28" alpha="245">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Text align="CENTER">
-                <Font family="barlow_condensed_bold" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.4]">
+                <Font family="barlow_condensed_bold" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.0]">
                     <Template>%d%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
                 </Font>
             </Text>
         </PartText>
 
-        <PartImage x="375" y="286" width="18" height="18" alpha="235" tintColor="[CONFIGURATION.themeColor.4]">
+        <PartImage x="375" y="286" width="18" height="18" alpha="235" tintColor="[CONFIGURATION.themeColor.0]">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Image resource="ic_bolt" />
         </PartImage>

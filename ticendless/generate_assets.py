@@ -172,8 +172,8 @@ def make_luxury_dial():
                     scx*SS + 39*SS*math.cos(tr), scy*SS + 39*SS*math.sin(tr)),
                    fill=(136, 142, 152, 130), width=int(1.1*SS))
 
-    # Open-heart Tourbillon aperture well at 6 o'clock (225, 326, r=56)
-    tcx, tcy, tr = 225, 326, 56
+    # Open-heart Tourbillon aperture well at 6 o'clock (225, 326, r=50)
+    tcx, tcy, tr = 225, 326, 50
     # Outer metallic bezel shadow & ring
     sh_t = ss_canvas()
     ImageDraw.Draw(sh_t).ellipse(((tcx - tr)*SS + 2*SS, (tcy - tr)*SS + 4*SS,
@@ -184,36 +184,29 @@ def make_luxury_dial():
     d.ellipse(((tcx - tr)*SS, (tcy - tr)*SS, (tcx + tr)*SS, (tcy + tr)*SS),
               fill=(6, 7, 10, 255), outline=(168, 172, 180, 210), width=int(2.2*SS))
     # Inner dark mechanical gear recess rings
-    d.ellipse(((tcx - 48)*SS, (tcy - 48)*SS, (tcx + 48)*SS, (tcy + 48)*SS),
+    d.ellipse(((tcx - 42)*SS, (tcy - 42)*SS, (tcx + 42)*SS, (tcy + 42)*SS),
               outline=(64, 68, 76, 140), width=int(1.2*SS))
-    d.ellipse(((tcx - 26)*SS, (tcy - 26)*SS, (tcx + 26)*SS, (tcy + 26)*SS),
+    d.ellipse(((tcx - 23)*SS, (tcy - 23)*SS, (tcx + 23)*SS, (tcy + 23)*SS),
               outline=(54, 58, 66, 120), width=int(1.2*SS))
-
-    # Subtle 5-minute tiny micro numerals around outer rim
-    f_num = ImageFont.truetype(FONT_REG, 12 * SS)
-    for m_val in (5, 10, 20, 25, 35, 40, 50, 55):
-        ang_deg = m_val * 6.0
-        rad = math.radians(ang_deg - 90)
-        nx = CX*SS + 150*SS * math.cos(rad)
-        ny = CY*SS + 150*SS * math.sin(rad)
-        d.text((nx, ny), f"{m_val:02d}", font=f_num, fill=(142, 148, 158, 145), anchor="mm")
 
     bg.alpha_composite(finish(ss))
     return bg
 
 def make_accent_engravings():
-    """White+alpha layer containing the curved engraved motto 'TIME · NEVER · STOPS' + top/bottom crest accents."""
+    """White+alpha layer containing MASSIVE bold curved 'TIME' (top), 'NEVER' (bottom-left), 'STOPS' (bottom-right)."""
     ss = ss_canvas()
-    f_motto = ImageFont.truetype(FONT_BOLD, 16 * SS)
-    # Centered gracefully along the upper inner flange (-46° to +46° CW around 12 o'clock, clear above Date pill!)
-    draw_curved_text(ss, "TIME · NEVER · STOPS", CX, CY, 130, -49.5, 5.2, f_motto, (255, 255, 255, 240), flip_bottom=False)
-    # Subtle delicate bottom arc crest label cleanly between 5 and 7 batons
-    f_sub = ImageFont.truetype(FONT_REG, 10 * SS)
-    draw_curved_text(ss, "PERPETUAL MOTION", CX, CY, 190, 200.0, -2.65, f_sub, (255, 255, 255, 175), flip_bottom=True)
+    f_huge = ImageFont.truetype(FONT_BOLD, 38 * SS)
+    # 1. Top center: TIME (arched boldly around 12 o'clock)
+    draw_curved_text(ss, "TIME", CX, CY, 134, -22.5, 15.0, f_huge, (255, 255, 255, 245), flip_bottom=False)
+    # 2. Bottom left: NEVER (arched right-side up around 7:30 o'clock!)
+    draw_curved_text(ss, "NEVER", CX, CY, 154, 245.0, -11.8, f_huge, (255, 255, 255, 245), flip_bottom=True)
+    # 3. Bottom right: STOPS (arched right-side up around 4:30 o'clock!)
+    draw_curved_text(ss, "STOPS", CX, CY, 154, 162.0, -11.8, f_huge, (255, 255, 255, 245), flip_bottom=True)
+
     # Thin circular frame ring around tourbillon aperture
     d = ImageDraw.Draw(ss)
-    d.ellipse(((225 - 56)*SS, (326 - 56)*SS, (225 + 56)*SS, (326 + 56)*SS),
-              outline=(255, 255, 255, 210), width=int(2.2 * SS))
+    d.ellipse(((225 - 50)*SS, (326 - 50)*SS, (225 + 50)*SS, (326 + 50)*SS),
+              outline=(255, 255, 255, 220), width=int(2.2 * SS))
     # Tiny 12 o'clock diamond crown above double index
     d.polygon([(225*SS, 24*SS), (221*SS, 29*SS), (225*SS, 34*SS), (229*SS, 29*SS)], fill=(255, 255, 255, 245))
     return finish(ss)

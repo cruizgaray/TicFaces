@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicPop</string>
+    <string name="theme_color_label">Paleta</string>
+    <string name="color_pop">Pop CMY</string>
+    <string name="color_sunset">Atardecer</string>
+    <string name="color_sandstone">Sandstone</string>
+    <string name="color_neon">Neón</string>
+    <string name="color_pastel">Pastel</string>
+    <string name="color_mono">Mono</string>
+    <string name="comp_weather">Clima / Dato superior</string>
+</resources>

@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "updated": "2026-12-25",
   "faces": [
     {
@@ -122,6 +122,14 @@
       "subtitle": "Split hybrid B/W · Orange pillar · 4 comp.",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticdual-release.apk",
       "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticdual/src/main/res/drawable-nodpi/preview.png"
+    },
+    {
+      "id": "ticpop",
+      "packageName": "com.ticwatch.ticpop",
+      "name": "TicPop",
+      "subtitle": "Pop-Art CMY · Striped XL · Orbit ring",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticpop-release.apk",
+      "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticpop/src/main/res/drawable-nodpi/preview.png"
     }
   ]
 }

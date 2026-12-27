@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicForge</string>
+    <string name="theme_color_label">Acento</string>
+    <string name="color_cyan">Cian</string>
+    <string name="color_orange">Naranja</string>
+    <string name="color_emerald">Verde</string>
+    <string name="color_amber">Ámbar</string>
+    <string name="color_sandstone">Sandstone</string>
+    <string name="color_crimson">Rojo</string>
+    <string name="comp_weather">Clima / Superior izq.</string>
+    <string name="comp_top_right">Superior derecha</string>
+    <string name="comp_shortcut_tl">Acceso sup. izq.</string>
+    <string name="comp_shortcut_tr">Acceso sup. der.</string>
+    <string name="comp_shortcut_bl">Acceso inf. izq.</string>
+    <string name="comp_shortcut_br">Acceso inf. der.</string>
+</resources>

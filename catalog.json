@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 18,
   "updated": "2026-12-25",
   "faces": [
     {
@@ -130,6 +130,14 @@
       "subtitle": "Pop-Art CMY · Striped XL · Orbit ring",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticpop-release.apk",
       "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticpop/src/main/res/drawable-nodpi/preview.png"
+    },
+    {
+      "id": "ticforge",
+      "packageName": "com.ticwatch.ticforge",
+      "name": "TicForge",
+      "subtitle": "3D machined titanium · Cyan inlay · 6 comp.",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticforge-release.apk",
+      "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticforge/src/main/res/drawable-nodpi/preview.png"
     }
   ]
 }

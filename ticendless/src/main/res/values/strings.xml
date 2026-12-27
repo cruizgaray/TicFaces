@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicEndless</string>
+    <string name="theme_color_label">Acabado</string>
+    <string name="color_champagne">Champán</string>
+    <string name="color_platinum">Platino</string>
+    <string name="color_rosegold">Oro rosa</string>
+    <string name="color_sandstone">Sandstone</string>
+    <string name="color_emerald">Esmeralda</string>
+    <string name="color_sapphire">Zafiro</string>
+    <string name="comp_left">Subesfera izquierda</string>
+    <string name="comp_right">Subesfera derecha</string>
+</resources>

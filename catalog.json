@@ -1,5 +1,5 @@
 {
-  "version": 18,
+  "version": 19,
   "updated": "2026-12-25",
   "faces": [
     {
@@ -138,6 +138,14 @@
       "subtitle": "3D machined titanium · Cyan inlay · 6 comp.",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticforge-release.apk",
       "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticforge/src/main/res/drawable-nodpi/preview.png"
+    },
+    {
+      "id": "ticendless",
+      "packageName": "com.ticwatch.ticendless",
+      "name": "TicEndless",
+      "subtitle": "Time never stops · Live tourbillon · 6 finishes",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticendless-release.apk",
+      "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticendless/src/main/res/drawable-nodpi/preview.png"
     }
   ]
 }

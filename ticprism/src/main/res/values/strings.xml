@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicPrism</string>
+    <string name="theme_color_label">Paleta</string>
+    <string name="color_prism">Prisma</string>
+    <string name="color_sunset">Atardecer</string>
+    <string name="color_tropical">Tropical</string>
+    <string name="color_pastel">Pastel</string>
+    <string name="color_neon">Neón</string>
+    <string name="color_sandstone">Sandstone</string>
+    <string name="comp_left">Inferior izquierda</string>
+    <string name="comp_right">Inferior derecha</string>
+</resources>

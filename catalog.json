@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 20,
   "updated": "2026-12-25",
   "faces": [
     {
@@ -146,6 +146,14 @@
       "subtitle": "Time never stops · Live tourbillon · 6 finishes",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticendless-release.apk",
       "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticendless/src/main/res/drawable-nodpi/preview.png"
+    },
+    {
+      "id": "ticprism",
+      "packageName": "com.ticwatch.ticprism",
+      "name": "TicPrism",
+      "subtitle": "Extra-large 2x2 · Rainbow ring · 6 palettes",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticprism-release.apk",
+      "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticprism/src/main/res/drawable-nodpi/preview.png"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "updated": "2026-12-25",
   "faces": [
     {
@@ -114,6 +114,14 @@
       "subtitle": "Outdoor dashboard · Wallet · 8 pastel colors",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/tictrail-release.apk",
       "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/tictrail/src/main/res/drawable-nodpi/preview.png"
+    },
+    {
+      "id": "ticdual",
+      "packageName": "com.ticwatch.ticdual",
+      "name": "TicDual",
+      "subtitle": "Split hybrid B/W · Orange pillar · 4 comp.",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticdual-release.apk",
+      "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticdual/src/main/res/drawable-nodpi/preview.png"
     }
   ]
 }

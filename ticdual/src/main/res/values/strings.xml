@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicDual</string>
+    <string name="theme_color_label">Acento</string>
+    <string name="color_orange">Naranja</string>
+    <string name="color_sandstone">Sandstone</string>
+    <string name="color_blue">Azul</string>
+    <string name="color_green">Verde</string>
+    <string name="color_red">Rojo</string>
+    <string name="color_amber">Ámbar</string>
+    <string name="comp_weather">Clima / Principal</string>
+    <string name="comp_hr">Pulso / Izquierda</string>
+    <string name="comp_cal">Calorías / Derecha</string>
+    <string name="comp_extra">Inferior derecha</string>
+</resources>

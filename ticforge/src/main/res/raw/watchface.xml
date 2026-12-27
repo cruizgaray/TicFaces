@@ -16,16 +16,10 @@
     </UserConfigurations>
 
     <Scene backgroundColor="#FF000000">
-        <!-- Esfera 3D mecanizada en titanio/grafito con relieve y subesfera elevada -->
+        <!-- Esfera 3D mecanizada en grafito profundo con relieve extruido y subesfera elevada -->
         <PartImage x="0" y="0" width="450" height="450" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Image resource="dial_bg" />
-        </PartImage>
-
-        <!-- Canales luminosos de acento (numerales 12/3/6/9 y marcas horarias) -->
-        <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="[CONFIGURATION.themeColor.0]">
-            <Variant mode="AMBIENT" target="alpha" value="105" />
-            <Image resource="accent_layer" />
         </PartImage>
 
         <!-- Arco curvo vivo inferior izquierdo: BATERÍA (248° -> 202°) -->
@@ -210,8 +204,13 @@
             <Complication type="MONOCHROMATIC_IMAGE" />
         </ComplicationSlot>
 
-        <!-- MANECILLAS ESCULPIDAS 3D -->
+        <!-- MANECILLAS ESCULPIDAS 3D + BARRIDO NEÓN GIRATORIO -->
         <AnalogClock x="0" y="0" width="450" height="450">
+            <SecondHand resource="neon_sweep" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5"
+                tintColor="[CONFIGURATION.themeColor.0]">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Sweep frequency="15" />
+            </SecondHand>
             <HourHand resource="hand_hour" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
                 <Variant mode="AMBIENT" target="alpha" value="180" />
             </HourHand>

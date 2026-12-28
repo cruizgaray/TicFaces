@@ -92,10 +92,10 @@ place_digit(0, 312, TOP_Y, 60, 120, C_SEC, 0.92)
 place_digit(2, 244, 210, 60, 148, C_MIN, 1.0)
 place_digit(8, 312, 210, 60, 148, C_MIN, 1.0)
 
-# Full centered Day of Week above numbers (e.g. LUNES / MIÉRCOLES)
+# Full centered Day of Week + Day number above numbers (e.g. LUNES 28)
 d = ImageDraw.Draw(img)
 f_day = ImageFont.truetype(FONT_BOLD, 24)
-d.text((225, 44), "LUNES", font=f_day, fill=(*C_SEC, 245), anchor="mm")
+d.text((225, 44), "LUNES 28", font=f_day, fill=(*C_SEC, 245), anchor="mm")
 
 # Bottom battery icon + "80%"
 img.alpha_composite(tint(bat_ic, C_SEC, 0.92), (194, 385))

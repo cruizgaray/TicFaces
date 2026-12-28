@@ -18,10 +18,9 @@ shutil.copyfile(
 )
 
 SIZE = 450
-CX = CY = SIZE // 2
 SS = 4
 
-# Default coordinated LAVENDER theme (matching user reference image!)
+# Default coordinated LAVENDER theme
 BG = (0x36, 0x45, 0x9A)          # themeColor.3 rich royal lavender-indigo
 C_WHITE = (0xFF, 0xFF, 0xFF)     # themeColor.0 H2 bright white
 C_MIN = (0xC6, 0xF2, 0xFF)       # themeColor.1 ice-cyan minutes
@@ -38,71 +37,77 @@ def make_exact_box_glyph(text, font_path, target_w_px, target_h_px, color_rgba):
     cropped = tmp.crop(bbox)
     return cropped.resize((int(target_w_px * SS), int(target_h_px * SS)), Image.Resampling.LANCZOS)
 
+def tint(im, rgb, alpha_scale=1.0):
+    r, g, b = rgb
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    src = im.load()
+    dst = out.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            a = src[x, y][3]
+            if a:
+                dst[x, y] = (r, g, b, int(a * alpha_scale))
+    return out
+
 def make_battery_icon(size=18):
     im = Image.new("RGBA", (size * 4, size * 4), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     s = 4
     w = int(1.5 * s)
     d.rounded_rectangle((2*s, 5*s, 14*s, 13*s), radius=1.8*s, outline=(255, 255, 255, 235), width=w)
-    d.rectangle((14*s, 7*s, 16*s, 11*s), fill=(255, 255, 235))
-    d.rounded_rectangle((4*s, 7*s, 11.5*s, 11*s), radius=0.8*s, fill=(255, 255, 235))
+    d.rectangle((14*s, 7*s, 16*s, 11*s), fill=(255, 255, 255, 235))
+    d.rounded_rectangle((4*s, 7*s, 11.5*s, 11*s), radius=0.8*s, fill=(255, 255, 255, 235))
     return im.resize((size, size), Image.Resampling.LANCZOS)
+
+# 1. Generate 10 pixel-exact bbox-cropped WHITE+ALPHA digit sprites (d_0.png .. d_9.png)!
+# Resolution: 80 x 300 px (crisp when stretched/scaled cleanly to H1/H2 66x282 or s1/s2 60x120 or m1/m2 60x148!)
+for val in range(10):
+    g = make_exact_box_glyph(str(val), FONT_BOLD, 80, 300, (255, 255, 255, 255))
+    g = g.resize((80, 300), Image.Resampling.LANCZOS)
+    g.save(os.path.join(DRAWABLE_DIR, f"d_{val}.png"))
 
 bat_ic = make_battery_icon(18)
 bat_ic.save(os.path.join(DRAWABLE_DIR, "ic_bat_horiz.png"))
 
-# Render preview.png with EXACT top (y=76) and bottom (y=358) alignment!
-# Left block:  H1 (x: 82..148), H2 (x: 158..224), height = 282 px (y: 76..358)
-# Right block: ss (x: 244..368, y: 76..196 -> h=120), mm (x: 244..368, y: 210..358 -> h=148)
+# 2. Render preview.png using the EXACT SAME digit sprites & coordinates as watchface.xml!
 TOP_Y = 76
 BOT_Y = 358
 FULL_H = BOT_Y - TOP_Y  # 282 px exact!
 
-img = Image.new("RGBA", (SIZE * SS, SIZE * SS), (*BG, 255))
+img = Image.new("RGBA", (SIZE, SIZE), (*BG, 255))
 
-# 1. H1 ("0") — thick bold vertical condensed, translucent soft lavender
-h1 = make_exact_box_glyph("0", FONT_BOLD, 66, FULL_H, (*C_SEC, 145))
-img.alpha_composite(h1, (82 * SS, TOP_Y * SS))
+def place_digit(val, x, y, w, h, rgb, alpha=1.0):
+    sp = Image.open(os.path.join(DRAWABLE_DIR, f"d_{val}.png")).resize((w, h), Image.Resampling.LANCZOS)
+    img.alpha_composite(tint(sp, rgb, alpha), (x, y))
 
-# 2. H2 ("9") — thick bold vertical condensed, crisp pure white
-h2 = make_exact_box_glyph("9", FONT_BOLD, 66, FULL_H, (*C_WHITE, 255))
-img.alpha_composite(h2, (158 * SS, TOP_Y * SS))
+# Hours (left block: y = 76..358, h = 282)
+place_digit(0, 82, TOP_Y, 66, FULL_H, C_SEC, 0.57)
+place_digit(9, 158, TOP_Y, 66, FULL_H, C_WHITE, 1.0)
 
-# 3. Vertical Day Label ("FRI") rotated -90°, framed tightly in H1's lower notch!
-f_day = ImageFont.truetype(FONT_BOLD, 17 * SS)
-day_tmp = Image.new("RGBA", (70 * SS, 24 * SS), (0, 0, 0, 0))
-ImageDraw.Draw(day_tmp).text((35 * SS, 12 * SS), "FRI", font=f_day, fill=(*C_SEC, 235), anchor="mm")
-day_rot = day_tmp.rotate(90, resample=Image.Resampling.BICUBIC, expand=True)
-img.alpha_composite(day_rot, (int(142 * SS - day_rot.width / 2), int(298 * SS - day_rot.height / 2)))
+# Seconds (right top: x = 244..372, y = 76..196, h = 120)
+place_digit(0, 244, TOP_Y, 60, 120, C_SEC, 0.92)
+place_digit(0, 312, TOP_Y, 60, 120, C_SEC, 0.92)
 
-# 4. Seconds ("00") — NO quote marks, EXACT same width (124 px) as minutes, top aligned with H1/H2!
-sec = make_exact_box_glyph("00", FONT_BOLD, 124, 118, (*C_SEC, 235))
-img.alpha_composite(sec, (244 * SS, TOP_Y * SS))
+# Minutes (right bottom: x = 244..372, y = 210..358, h = 148)
+place_digit(2, 244, 210, 60, 148, C_MIN, 1.0)
+place_digit(8, 312, 210, 60, 148, C_MIN, 1.0)
 
-# 5. Minutes ("28") — EXACT same width (124 px) as seconds, bottom aligned with H1/H2!
-mn = make_exact_box_glyph("28", FONT_BOLD, 124, 148, (*C_MIN, 255))
-img.alpha_composite(mn, (244 * SS, (BOT_Y - 148) * SS))
-
-# 6. Bottom centered battery icon + "80%"
-bat_tinted = Image.new("RGBA", bat_ic.size, (0, 0, 0, 0))
-src_p, dst_p = bat_ic.load(), bat_tinted.load()
-for yy in range(bat_ic.height):
-    for xx in range(bat_ic.width):
-        a = src_p[xx, yy][3]
-        if a:
-            dst_p[xx, yy] = (*C_SEC, a)
-bat_ss = bat_tinted.resize((18 * SS, 18 * SS), Image.Resampling.LANCZOS)
-img.alpha_composite(bat_ss, (194 * SS, (394 - 9) * SS))
+# Full centered Day of Week above numbers (e.g. LUNES / MIÉRCOLES)
 d = ImageDraw.Draw(img)
-f_bat = ImageFont.truetype(FONT_BOLD, 19 * SS)
-d.text((218 * SS, 394 * SS), "80%", font=f_bat, fill=(*C_SEC, 240), anchor="lm")
+f_day = ImageFont.truetype(FONT_BOLD, 24)
+d.text((225, 44), "LUNES", font=f_day, fill=(*C_SEC, 245), anchor="mm")
+
+# Bottom battery icon + "80%"
+img.alpha_composite(tint(bat_ic, C_SEC, 0.92), (194, 385))
+f_bat = ImageFont.truetype(FONT_BOLD, 19)
+d.text((218, 394), "80%", font=f_bat, fill=(*C_SEC, 240), anchor="lm")
 
 # Circular mask
-mask = Image.new("L", (SIZE * SS, SIZE * SS), 0)
-ImageDraw.Draw(mask).ellipse((0, 0, SIZE * SS - 1, SIZE * SS - 1), fill=255)
-out = Image.new("RGBA", (SIZE * SS, SIZE * SS), (0, 0, 0, 0))
+mask_ss = Image.new("L", (SIZE * 4, SIZE * 4), 0)
+ImageDraw.Draw(mask_ss).ellipse((0, 0, SIZE * 4 - 1, SIZE * 4 - 1), fill=255)
+mask = mask_ss.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+out = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
 out.paste(img, (0, 0), mask)
-out_final = out.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
-out_final.save(os.path.join(DRAWABLE_DIR, "preview.png"))
+out.save(os.path.join(DRAWABLE_DIR, "preview.png"))
 
-print("TicBig2 v1.1.0 preview generated!")
+print("TicBig2 v1.2.0 pixel-exact digit sprites & preview generated!")

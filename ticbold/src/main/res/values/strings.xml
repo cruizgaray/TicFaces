@@ -8,6 +8,7 @@
     <string name="color_lavender">Lavanda</string>
     <string name="color_peach">Durazno</string>
     <string name="color_amber">Ámbar</string>
+    <string name="color_blue">Azul</string>
     <string name="comp_weather">Clima / Superior</string>
     <string name="comp_battery">Batería / Inferior</string>
 </resources>

@@ -12,6 +12,7 @@
             <ColorOption id="lavender" displayName="color_lavender" colors="#FFF5F3FF #FFC4B5FD #FFF472B6 #FFEDE9FE" />
             <ColorOption id="peach" displayName="color_peach" colors="#FFFFF7ED #FFFDBA74 #FFFB7185 #FFFFEDD5" />
             <ColorOption id="amber" displayName="color_amber" colors="#FFFFFBEB #FFFCD34D #FFF97316 #FFFEF3C7" />
+            <ColorOption id="blue" displayName="color_blue" colors="#FFE0F2FE #FF3B82F6 #FFFBBF24 #FFBFDBFE" />
         </ColorConfiguration>
     </UserConfigurations>
 

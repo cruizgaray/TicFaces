@@ -24,51 +24,260 @@
             </Rectangle>
         </PartDraw>
 
-        <!-- H1 (decena de horas) — gruesa, alta, exactamente y=76..358 -->
-        <PartText x="58" y="96" width="114" height="242" pivotX="0.5" pivotY="0.5" scaleX="0.72" scaleY="1.44" alpha="145">
-            <Variant mode="AMBIENT" target="alpha" value="95" />
+        <!-- Día de la semana COMPLETO y centrado arriba -->
+        <PartText x="95" y="28" width="260" height="32" alpha="245">
+            <Variant mode="AMBIENT" target="alpha" value="120" />
             <Text align="CENTER">
-                <Font family="barlow_condensed_bold" size="218" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
-                    <Template>%d<Parameter expression="([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10" /></Template>
-                </Font>
-            </Text>
-        </PartText>
-
-        <!-- H2 (unidad de horas) — gruesa, alta, blanco puro, exactamente y=76..358 -->
-        <PartText x="134" y="96" width="114" height="242" pivotX="0.5" pivotY="0.5" scaleX="0.72" scaleY="1.44" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="185" />
-            <Text align="CENTER">
-                <Font family="barlow_condensed_bold" size="218" weight="BOLD" color="[CONFIGURATION.themeColor.0]">
-                    <Template>%d<Parameter expression="[HOUR_0_23] % 10" /></Template>
-                </Font>
-            </Text>
-        </PartText>
-
-        <!-- Día de la semana vertical (FRI / DOM) rotado -90° integrado junto a H1 -->
-        <PartText x="107" y="284" width="70" height="28" pivotX="0.5" pivotY="0.5" angle="-90" alpha="235">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Text align="CENTER">
-                <Font family="barlow_condensed_bold" size="17" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
+                <Font family="barlow_condensed_bold" size="24" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
                     <Upper>
-                        <Template>%s<Parameter expression="[DAY_OF_WEEK_S]" /></Template>
+                        <Template>%s<Parameter expression="[DAY_OF_WEEK_F]" /></Template>
                     </Upper>
                 </Font>
             </Text>
         </PartText>
 
-        <!-- SEGUNDOS (arriba derecha, SIN comillas, mismo ancho exacto que minutos!) -->
-        <DigitalClock x="242" y="68" width="128" height="134" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.06">
+        <!-- H1 (x=82, y=76, 66x282) -->
+        <PartImage x="82" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 0) ? 145 : 0" />
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText x="0" y="0" width="128" height="134" format="ss" align="CENTER">
-                <Font family="barlow_condensed_bold" size="118" weight="BOLD" color="[CONFIGURATION.themeColor.2]" />
-            </TimeText>
-        </DigitalClock>
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="82" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 1) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="82" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 2) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
 
-        <!-- MINUTOS (abajo derecha, mismo ancho exacto que segundos, alineado abajo con H1/H2!) -->
-        <DigitalClock x="242" y="202" width="128" height="164" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.18">
-            <TimeText x="0" y="0" width="128" height="164" format="mm" align="CENTER">
-                <Font family="barlow_condensed_bold" size="132" weight="BOLD" color="[CONFIGURATION.themeColor.1]" />
-                <Variant mode="AMBIENT" target="alpha" value="165" />
+        <!-- H2 (x=158, y=76, 66x282) -->
+        <PartImage x="158" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.0]">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 0) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="158" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.0]">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 1) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="158" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.0]">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 2) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="158" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.0]">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 3) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="158" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.0]">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 4) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="158" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.0]">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 5) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="158" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.0]">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 6) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_6" />
+        </PartImage>
+        <PartImage x="158" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.0]">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 7) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_7" />
+        </PartImage>
+        <PartImage x="158" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.0]">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 8) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_8" />
+        </PartImage>
+        <PartImage x="158" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.0]">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 9) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_9" />
+        </PartImage>
+
+        <!-- S1 (x=244, y=76, 60x120) -->
+        <PartImage x="244" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 0) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="244" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 1) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="244" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 2) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="244" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 3) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="244" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 4) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="244" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 5) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+
+        <!-- S2 (x=312, y=76, 60x120) -->
+        <PartImage x="312" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="(([SECOND] % 10) == 0) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="312" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="(([SECOND] % 10) == 1) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="312" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="(([SECOND] % 10) == 2) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="312" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="(([SECOND] % 10) == 3) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="312" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="(([SECOND] % 10) == 4) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="312" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="(([SECOND] % 10) == 5) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="312" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="(([SECOND] % 10) == 6) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_6" />
+        </PartImage>
+        <PartImage x="312" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="(([SECOND] % 10) == 7) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_7" />
+        </PartImage>
+        <PartImage x="312" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="(([SECOND] % 10) == 8) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_8" />
+        </PartImage>
+        <PartImage x="312" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="(([SECOND] % 10) == 9) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_9" />
+        </PartImage>
+
+        <!-- M1 (x=244, y=210, 60x148) -->
+        <PartImage x="244" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 0) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="244" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 1) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="244" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 2) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="244" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 3) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="244" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 4) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="244" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 5) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+
+        <!-- M2 (x=312, y=210, 60x148) -->
+        <PartImage x="312" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 0) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="312" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 1) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="312" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 2) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="312" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 3) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="312" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 4) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="312" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 5) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="312" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 6) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_6" />
+        </PartImage>
+        <PartImage x="312" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 7) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_7" />
+        </PartImage>
+        <PartImage x="312" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 8) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_8" />
+        </PartImage>
+        <PartImage x="312" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 9) ? 255 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_9" />
+        </PartImage>
+
+        <!-- Hora digital limpia solo para modo AOD (ahorro AMOLED) -->
+        <DigitalClock x="45" y="138" width="360" height="174" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="160" />
+            <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="360" height="174">
+                <Font family="barlow_condensed_bold" size="148" weight="BOLD" color="[CONFIGURATION.themeColor.0]" />
             </TimeText>
         </DigitalClock>
 
@@ -83,7 +292,6 @@
             supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE EMPTY">
             <BoundingRoundBox x="0" y="0" width="84" height="36" cornerRadius="10" />
             <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="SHORT_TEXT" />
-
             <Complication type="SHORT_TEXT">
                 <PartText x="0" y="4" width="84" height="28" alpha="240">
                     <Variant mode="AMBIENT" target="alpha" value="120" />

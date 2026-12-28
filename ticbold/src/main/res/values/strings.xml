@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicBold</string>
+    <string name="theme_color_label">Color</string>
+    <string name="color_ice">Hielo</string>
+    <string name="color_sandstone">Sandstone</string>
+    <string name="color_mint">Menta</string>
+    <string name="color_lavender">Lavanda</string>
+    <string name="color_peach">Durazno</string>
+    <string name="color_amber">Ámbar</string>
+    <string name="comp_weather">Clima / Superior</string>
+    <string name="comp_battery">Batería / Inferior</string>
+</resources>

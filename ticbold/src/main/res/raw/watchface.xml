@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+    <Metadata key="PREVIEW_TIME" value="03:49:00" />
+
+    <UserConfigurations>
+        <ColorConfiguration id="themeColor" displayName="theme_color_label" defaultValue="ice">
+            <!-- 0: MM bright ice | 1: HH tonal | 2: day-of-week accent | 3: right column labels -->
+            <ColorOption id="ice" displayName="color_ice" colors="#FFDCE6F6 #FFB6C4DE #FFFF8A75 #FFE2E8F0" />
+            <ColorOption id="sandstone" displayName="color_sandstone" colors="#FFF5ECE0 #FFD6C0A2 #FFE07A5F #FFF5E6D3" />
+            <ColorOption id="mint" displayName="color_mint" colors="#FFECFDF5 #FF6EE7B7 #FFFBBF24 #FFD1FAE5" />
+            <ColorOption id="lavender" displayName="color_lavender" colors="#FFF5F3FF #FFC4B5FD #FFF472B6 #FFEDE9FE" />
+            <ColorOption id="peach" displayName="color_peach" colors="#FFFFF7ED #FFFDBA74 #FFFB7185 #FFFFEDD5" />
+            <ColorOption id="amber" displayName="color_amber" colors="#FFFFFBEB #FFFCD34D #FFF97316 #FFFEF3C7" />
+        </ColorConfiguration>
+    </UserConfigurations>
+
+    <Scene backgroundColor="#FF000000">
+        <!-- HORA GIGANTE SUPERIOR (inclinación dinámica -6°) -->
+        <DigitalClock x="28" y="42" width="292" height="206" pivotX="0.5" pivotY="0.5" angle="-6">
+            <TimeText x="0" y="0" width="292" height="206" format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                <Font family="roboto_black" size="182" weight="BOLD" color="[CONFIGURATION.themeColor.1]" />
+                <Variant mode="AMBIENT" target="alpha" value="145" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- MINUTOS GIGANTES INFERIORES (inclinación dinámica -6°) -->
+        <DigitalClock x="50" y="196" width="292" height="206" pivotX="0.5" pivotY="0.5" angle="-6">
+            <TimeText x="0" y="0" width="292" height="206" format="mm" align="CENTER">
+                <Font family="roboto_black" size="182" weight="BOLD" color="[CONFIGURATION.themeColor.0]" />
+                <Variant mode="AMBIENT" target="alpha" value="160" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- COLUMNA DERECHA — 1: CLIMA / SUPERIOR (editable) -->
+        <ComplicationSlot slotId="1" name="comp_weather" displayName="comp_weather"
+            x="306" y="96" width="80" height="68"
+            supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+            <BoundingRoundBox x="0" y="0" width="80" height="68" cornerRadius="12" />
+            <DefaultProviderPolicy defaultSystemProvider="SUNRISE_SUNSET" defaultSystemProviderType="SHORT_TEXT" />
+
+            <Complication type="SHORT_TEXT">
+                <PartImage x="28" y="6" width="24" height="24" alpha="240" tintColor="[CONFIGURATION.themeColor.3]">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+                <PartText x="0" y="34" width="80" height="28" alpha="245">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="barlow_condensed_bold" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.3]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartText x="0" y="20" width="80" height="28" alpha="245">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="barlow_condensed_bold" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.3]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="26" y="20" width="28" height="28" alpha="240" tintColor="[CONFIGURATION.themeColor.3]">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="26" y="20" width="28" height="28" alpha="240">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- COLUMNA DERECHA — 2: DÍA DE LA SEMANA + FECHA (ej. DOM / 12/27) -->
+        <PartText x="314" y="196" width="84" height="32" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="120" />
+            <Text align="CENTER">
+                <Font family="barlow_condensed_bold" size="28" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
+                    <Upper>
+                        <Template>%s<Parameter expression="[DAY_OF_WEEK_S]" /></Template>
+                    </Upper>
+                </Font>
+            </Text>
+        </PartText>
+
+        <PartText x="314" y="226" width="84" height="28" alpha="235">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER">
+                <Font family="barlow_condensed_bold" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.3]">
+                    <Template>%s/%s<Parameter expression="[MONTH_Z]" /><Parameter expression="[DAY_Z]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- COLUMNA DERECHA — 3: BATERÍA / INFERIOR (editable) -->
+        <ComplicationSlot slotId="2" name="comp_battery" displayName="comp_battery"
+            x="306" y="286" width="80" height="68"
+            supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+            <BoundingRoundBox x="0" y="0" width="80" height="68" cornerRadius="12" />
+            <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="SHORT_TEXT" />
+
+            <Complication type="SHORT_TEXT">
+                <PartImage x="29" y="8" width="22" height="22" alpha="235" tintColor="[CONFIGURATION.themeColor.3]">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="ic_bat" />
+                </PartImage>
+                <PartText x="0" y="34" width="80" height="28" alpha="245">
+                    <Variant mode="AMBIENT" target="alpha" value="110" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="barlow_condensed_bold" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.3]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartText x="0" y="20" width="80" height="28" alpha="245">
+                    <Variant mode="AMBIENT" target="alpha" value="110" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="barlow_condensed_bold" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.3]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="26" y="20" width="28" height="28" alpha="240" tintColor="[CONFIGURATION.themeColor.3]">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="26" y="20" width="28" height="28" alpha="240">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+    </Scene>
+</WatchFace>

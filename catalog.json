@@ -1,5 +1,5 @@
 {
-  "version": 20,
+  "version": 21,
   "updated": "2026-12-25",
   "faces": [
     {
@@ -154,6 +154,14 @@
       "subtitle": "Extra-large 2x2 · Rainbow ring · 6 palettes",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticprism-release.apk",
       "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticprism/src/main/res/drawable-nodpi/preview.png"
+    },
+    {
+      "id": "ticbig2",
+      "packageName": "com.ticwatch.ticbig2",
+      "name": "TicBig2",
+      "subtitle": "Ultra-tall editorial · Volt/Lime · 6 colors",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticbig2-release.apk",
+      "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticbig2/src/main/res/drawable-nodpi/preview.png"
     }
   ]
 }

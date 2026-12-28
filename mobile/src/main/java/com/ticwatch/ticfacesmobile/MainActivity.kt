@@ -126,6 +126,16 @@ private val DEFAULT_FACES = listOf(
     MobileFaceItem("ticstreet", "com.ticwatch.ticstreet", "TicStreet", "Industrial cream · Steps/Battery arcs", "$REPO_BASE/ticstreet-release.apk"),
     MobileFaceItem("ticdune", "com.ticwatch.ticdune", "TicDune", "Sandstone desert · Pastel giant time", "$REPO_BASE/ticdune-release.apk"),
     MobileFaceItem("ticmisti", "com.ticwatch.ticmisti", "TicMisti", "El Misti Arequipa · XL stacked · 6 colors", "$REPO_BASE/ticmisti-release.apk"),
+    MobileFaceItem("tictrail", "com.ticwatch.tictrail", "TicTrail", "Outdoor dashboard · Wallet · 8 pastel colors", "$REPO_BASE/tictrail-release.apk"),
+    MobileFaceItem("ticdual", "com.ticwatch.ticdual", "TicDual", "Split hybrid B/W · Orange pillar · 4 comp.", "$REPO_BASE/ticdual-release.apk"),
+    MobileFaceItem("ticpop", "com.ticwatch.ticpop", "TicPop", "Pop-Art CMY · Striped XL · Orbit ring", "$REPO_BASE/ticpop-release.apk"),
+    MobileFaceItem("ticforge", "com.ticwatch.ticforge", "TicForge", "3D machined graphite · Rotating neon", "$REPO_BASE/ticforge-release.apk"),
+    MobileFaceItem("ticendless", "com.ticwatch.ticendless", "TicEndless", "Time never stops · Live tourbillon", "$REPO_BASE/ticendless-release.apk"),
+    MobileFaceItem("ticprism", "com.ticwatch.ticprism", "TicPrism", "Extra-large 2x2 · Rainbow ring", "$REPO_BASE/ticprism-release.apk"),
+    MobileFaceItem("ticbig2", "com.ticwatch.ticbig2", "TicBig2", "Ultra-tall editorial · 6 themes", "$REPO_BASE/ticbig2-release.apk"),
+    MobileFaceItem("ticbold", "com.ticwatch.ticbold", "TicBold", "Chunky tilted HH/MM · 7 colors", "$REPO_BASE/ticbold-release.apk"),
+    MobileFaceItem("ticdisc", "com.ticwatch.ticdisc", "TicDisc", "Minimal concentric · Pill hour", "$REPO_BASE/ticdisc-release.apk"),
+    MobileFaceItem("ticapex", "com.ticwatch.ticapex", "TicApex", "Tactical bronze · 6 comp. · SEC ring", "$REPO_BASE/ticapex-release.apk"),
 )
 
 private val TicFacesColors = darkColorScheme(
@@ -610,6 +620,7 @@ private fun FaceGalleryCard(
     val context = LocalContext.current
     val previewRes = previewDrawableFor(item.id)
     var remoteBitmap by remember(item.id, item.previewUrl) { mutableStateOf<Bitmap?>(null) }
+    var showZoomDialog by remember { mutableStateOf(false) }
     LaunchedEffect(item.id, item.previewUrl, previewRes) {
         if (previewRes == 0 && item.id.isNotBlank()) {
             val url = item.previewUrl.ifBlank {
@@ -632,7 +643,8 @@ private fun FaceGalleryCard(
                     .fillMaxWidth(0.82f)
                     .aspectRatio(1f)
                     .clip(CircleShape)
-                    .background(Color.Black),
+                    .background(Color.Black)
+                    .clickable { showZoomDialog = true },
                 contentAlignment = Alignment.Center,
             ) {
                 when {
@@ -734,6 +746,76 @@ private fun FaceGalleryCard(
             }
         }
     }
+    if (showZoomDialog) {
+        AlertDialog(
+            onDismissRequest = { showZoomDialog = false },
+            containerColor = Color(0xFF141821),
+            title = {
+                Text(
+                    text = item.name,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            },
+            text = {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(224.dp)
+                            .clip(CircleShape)
+                            .background(Color.Black),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        when {
+                            previewRes != 0 -> Image(
+                                painter = painterResource(previewRes),
+                                contentDescription = item.name,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                            remoteBitmap != null -> Image(
+                                bitmap = remoteBitmap!!.asImageBitmap(),
+                                contentDescription = item.name,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                            else -> Icon(
+                                imageVector = Icons.Rounded.Watch,
+                                contentDescription = item.name,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(64.dp),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        text = item.subtitle,
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showZoomDialog = false }) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showZoomDialog = false
+                        if (adbEnabled) onInstallClick() else onSendClick()
+                    },
+                    enabled = !isBusy,
+                ) {
+                    Text(stringResource(if (adbEnabled) R.string.btn_install_adb else R.string.btn_send_apk))
+                }
+            },
+        )
+    }
 }
 
 private fun previewDrawableFor(id: String): Int = when (id) {
@@ -752,6 +834,16 @@ private fun previewDrawableFor(id: String): Int = when (id) {
     "ticstreet" -> R.drawable.preview_ticstreet
     "ticdune" -> R.drawable.preview_ticdune
     "ticmisti" -> R.drawable.preview_ticmisti
+    "tictrail" -> R.drawable.preview_tictrail
+    "ticdual" -> R.drawable.preview_ticdual
+    "ticpop" -> R.drawable.preview_ticpop
+    "ticforge" -> R.drawable.preview_ticforge
+    "ticendless" -> R.drawable.preview_ticendless
+    "ticprism" -> R.drawable.preview_ticprism
+    "ticbig2" -> R.drawable.preview_ticbig2
+    "ticbold" -> R.drawable.preview_ticbold
+    "ticdisc" -> R.drawable.preview_ticdisc
+    "ticapex" -> R.drawable.preview_ticapex
     else -> 0
 }
 

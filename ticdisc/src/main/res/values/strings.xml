@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicDisc</string>
+    <string name="theme_color_label">Color</string>
+    <string name="color_graphite">Grafito</string>
+    <string name="color_blue">Azul</string>
+    <string name="color_sage">Verde salvia</string>
+    <string name="color_sandstone">Sandstone</string>
+    <string name="color_lavender">Lavanda</string>
+    <string name="color_amber">Ámbar</string>
+    <string name="comp_left">Izquierda (9h)</string>
+    <string name="comp_bottom">Inferior (6h)</string>
+</resources>

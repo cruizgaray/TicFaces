@@ -1,6 +1,6 @@
-# TicFaces — 23 Carátulas WFF + Gestor Móvil y Reloj (Wear OS 4)
+# TicFaces — 24 Carátulas WFF + Gestor Móvil y Reloj (Wear OS 4)
 
-Colección gratuita y de código abierto de **23 carátulas Watch Face Format (WFF v1)** de ultrabajo consumo para **TicWatch Pro 5**, **TicWatch Atlas** y relojes Wear OS 4, acompañada de:
+Colección gratuita y de código abierto de **24 carátulas Watch Face Format (WFF v1)** de ultrabajo consumo para **TicWatch Pro 5**, **TicWatch Atlas** y relojes Wear OS 4, acompañada de:
 * **`TicFaces Mobile` (`mobile-release.apk` v1.1.0)**: app Android para el teléfono con galería visual, sincronización desde GitHub, **mini-cliente ADB Wi-Fi integrado** (`dadb`, puerto `5555`) y botón **"Enviar APK"** (respaldo para *Bugjaeger* o *Wear Installer 2* en puertos TLS).
 * **`TicFaces Watch Manager` (`manager-release.apk`)**: app ligera para el reloj que lista las carátulas instaladas y abre el selector nativo en 1 toque.
 
@@ -34,7 +34,8 @@ Colección gratuita y de código abierto de **23 carátulas Watch Face Format (W
 | **TicEndless** | Alta relojería *Time never stops* con guilloché y tourbillon giratorio | 6 (Champán, Platino, Oro rosa, Sandstone, Esmeralda, Zafiro) | 2 editables (Batería + Pasos) + fecha |
 | **TicPrism** | Digital 2×2 extragrande multicolor con anillo arcoíris y perla orbital | 6 (Prisma, Atardecer, Tropical, Pastel, Neón, Sandstone) | 2 editables (Batería + Pasos) + fecha |
 | **TicBig2** | Digital ultra-alta y estilizada (`H1` grafito / `H2` blanco / min volt) | 6 (Volt, Lavanda, Verde, Sandstone, Coral, Cian) | 1 editable (Batería) + día vertical |
-| **TicBold** | Digital chunky inclinada `-6°` (`Roboto Black` gigante apilada) | 6 (Hielo, Sandstone, Menta, Lavanda, Durazno, Ámbar) | 2 editables (Clima + Batería) + fecha |
+| **TicBold** | Digital chunky inclinada `-6°` (`Roboto Black` gigante apilada) | 7 (Hielo, Azul, Sandstone, Menta, Lavanda, Durazno, Ámbar) | 2 editables (Clima + Batería) + fecha |
+| **TicDisc** | Analógica concéntrica minimalista con cápsula horaria orbital | 6 (Grafito, Azul, Verde salvia, Sandstone, Lavanda, Ámbar) | 2 editables (9h + 6h) + fecha |
 
 ---
 
@@ -54,7 +55,7 @@ Desde el reloj (mantener pulsado → **Personalizar**) **o desde el celular** en
 adb connect IP:PUERTO
 adb -s IP:PUERTO install -r ticatlas-release.apk
 ```
-*(Puedes instalar solo las que quieras o las 23 + `manager-release.apk`).*
+*(Puedes instalar solo las que quieras o las 24 + `manager-release.apk`).*
 
 ---
 

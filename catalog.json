@@ -1,5 +1,5 @@
 {
-  "version": 23,
+  "version": 24,
   "updated": "2026-12-25",
   "faces": [
     {
@@ -178,6 +178,14 @@
       "subtitle": "Minimal concentric · Pill hour · 6 themes",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticdisc-release.apk",
       "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticdisc/src/main/res/drawable-nodpi/preview.png"
+    },
+    {
+      "id": "ticapex",
+      "packageName": "com.ticwatch.ticapex",
+      "name": "TicApex",
+      "subtitle": "Tactical bronze · 6 comp. · Live SEC ring",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticapex-release.apk",
+      "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticapex/src/main/res/drawable-nodpi/preview.png"
     }
   ]
 }

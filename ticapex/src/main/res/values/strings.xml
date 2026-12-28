@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicApex</string>
+    <string name="theme_color_label">Acento</string>
+    <string name="color_bronze">Bronce</string>
+    <string name="color_cyan">Cian</string>
+    <string name="color_emerald">Esmeralda</string>
+    <string name="color_orange">Naranja</string>
+    <string name="color_sandstone">Sandstone</string>
+    <string name="color_graphite">Grafito</string>
+    <string name="comp_tl">Superior izquierda</string>
+    <string name="comp_tr">Superior derecha</string>
+    <string name="comp_left">Esfera izquierda (9h)</string>
+    <string name="comp_right">Esfera derecha (3h)</string>
+    <string name="comp_bl">Inferior izquierda</string>
+    <string name="comp_br">Inferior derecha</string>
+</resources>

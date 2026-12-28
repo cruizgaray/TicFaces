@@ -13,10 +13,6 @@ for d in (DRAWABLE_DIR, FONT_DIR, RAW_DIR, XML_DIR, VALUES_DIR):
     os.makedirs(d, exist_ok=True)
 
 shutil.copyfile(
-    r"C:\Windows\Fonts\BarlowCondensed-Regular.ttf",
-    os.path.join(FONT_DIR, "barlow_condensed_regular.ttf"),
-)
-shutil.copyfile(
     r"C:\Windows\Fonts\BarlowCondensed-Bold.ttf",
     os.path.join(FONT_DIR, "barlow_condensed_bold.ttf"),
 )
@@ -25,81 +21,81 @@ SIZE = 450
 CX = CY = SIZE // 2
 SS = 4
 
-# Exact reference VOLT palette
-WHITE = (255, 255, 255)
-VOLT = (212, 255, 38)      # #D4FF26 vibrant acid lime
-GRAY_H1 = (78, 82, 88)     # #4E5258 muted dark slate for H1
-GRAY_SEC = (154, 158, 166) # #9A9EA6 sleek silver-gray for seconds
-ORANGE = (255, 107, 26)    # #FF6B1A italic quote marks
+# Default coordinated LAVENDER theme (matching user reference image!)
+BG = (0x36, 0x45, 0x9A)          # themeColor.3 rich royal lavender-indigo
+C_WHITE = (0xFF, 0xFF, 0xFF)     # themeColor.0 H2 bright white
+C_MIN = (0xC6, 0xF2, 0xFF)       # themeColor.1 ice-cyan minutes
+C_SEC = (0xA4, 0xB4, 0xF8)       # themeColor.2 soft lavender seconds/H1/day/battery
 
-FONT_REG = os.path.join(FONT_DIR, "barlow_condensed_regular.ttf")
 FONT_BOLD = os.path.join(FONT_DIR, "barlow_condensed_bold.ttf")
 
-def make_tall_text(text, font_path, font_size, color_rgba, scale_x=0.72, scale_y=1.75):
-    f = ImageFont.truetype(font_path, font_size * SS)
-    bbox = f.getbbox(text)
-    tw = (bbox[2] - bbox[0]) + 40 * SS
-    th = (bbox[3] - bbox[1]) + 40 * SS
-    tmp = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
-    ImageDraw.Draw(tmp).text((tw / 2, th / 2), text, font=f, fill=color_rgba, anchor="mm")
-    nw = max(1, int(round(tw * scale_x)))
-    nh = max(1, int(round(th * scale_y)))
-    return tmp.resize((nw, nh), Image.Resampling.LANCZOS)
+def make_exact_box_glyph(text, font_path, target_w_px, target_h_px, color_rgba):
+    """Render bold condensed text and scale tightly to exact pixel bounding box (top & bottom flush!)."""
+    f = ImageFont.truetype(font_path, 320 * SS)
+    tmp = Image.new("RGBA", (700 * SS, 500 * SS), (0, 0, 0, 0))
+    ImageDraw.Draw(tmp).text((350 * SS, 250 * SS), text, font=f, fill=color_rgba, anchor="mm")
+    bbox = tmp.getbbox()
+    cropped = tmp.crop(bbox)
+    return cropped.resize((int(target_w_px * SS), int(target_h_px * SS)), Image.Resampling.LANCZOS)
 
 def make_battery_icon(size=18):
     im = Image.new("RGBA", (size * 4, size * 4), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     s = 4
-    w = int(1.4 * s)
-    d.rounded_rectangle((2*s, 5*s, 14*s, 13*s), radius=1.8*s, outline=(255, 255, 255, 220), width=w)
-    d.rectangle((14*s, 7*s, 16*s, 11*s), fill=(255, 255, 255, 220))
-    d.rounded_rectangle((4*s, 7*s, 11.5*s, 11*s), radius=0.8*s, fill=(255, 255, 255, 220))
+    w = int(1.5 * s)
+    d.rounded_rectangle((2*s, 5*s, 14*s, 13*s), radius=1.8*s, outline=(255, 255, 255, 235), width=w)
+    d.rectangle((14*s, 7*s, 16*s, 11*s), fill=(255, 255, 235))
+    d.rounded_rectangle((4*s, 7*s, 11.5*s, 11*s), radius=0.8*s, fill=(255, 255, 235))
     return im.resize((size, size), Image.Resampling.LANCZOS)
 
 bat_ic = make_battery_icon(18)
 bat_ic.save(os.path.join(DRAWABLE_DIR, "ic_bat_horiz.png"))
 
-# Render preview.png fitted harmoniously inside a circular TicWatch dial!
-img = Image.new("RGBA", (SIZE * SS, SIZE * SS), (0, 0, 0, 255))
+# Render preview.png with EXACT top (y=76) and bottom (y=358) alignment!
+# Left block:  H1 (x: 82..148), H2 (x: 158..224), height = 282 px (y: 76..358)
+# Right block: ss (x: 244..368, y: 76..196 -> h=120), mm (x: 244..368, y: 210..358 -> h=148)
+TOP_Y = 76
+BOT_Y = 358
+FULL_H = BOT_Y - TOP_Y  # 282 px exact!
 
-# 1. H1 ("0"): ultra-tall muted slate gray on left
-h1 = make_tall_text("0", FONT_REG, 178, (*GRAY_H1, 255), scale_x=0.72, scale_y=1.78)
-img.alpha_composite(h1, (int(114 * SS - h1.width / 2), int(218 * SS - h1.height / 2)))
+img = Image.new("RGBA", (SIZE * SS, SIZE * SS), (*BG, 255))
 
-# 2. H2 ("9"): ultra-tall crisp pure white towering next to H1
-h2 = make_tall_text("9", FONT_REG, 178, (*WHITE, 255), scale_x=0.72, scale_y=1.78)
-img.alpha_composite(h2, (int(196 * SS - h2.width / 2), int(218 * SS - h2.height / 2)))
+# 1. H1 ("0") — thick bold vertical condensed, translucent soft lavender
+h1 = make_exact_box_glyph("0", FONT_BOLD, 66, FULL_H, (*C_SEC, 145))
+img.alpha_composite(h1, (82 * SS, TOP_Y * SS))
 
-# 3. Vertical Day Label ("FRI") rotated -90° tucked cleanly inside lower left curve!
-f_day = ImageFont.truetype(FONT_BOLD, 18 * SS)
-day_tmp = Image.new("RGBA", (70 * SS, 30 * SS), (0, 0, 0, 0))
-ImageDraw.Draw(day_tmp).text((35 * SS, 15 * SS), "FRI", font=f_day, fill=(*GRAY_SEC, 235), anchor="mm")
+# 2. H2 ("9") — thick bold vertical condensed, crisp pure white
+h2 = make_exact_box_glyph("9", FONT_BOLD, 66, FULL_H, (*C_WHITE, 255))
+img.alpha_composite(h2, (158 * SS, TOP_Y * SS))
+
+# 3. Vertical Day Label ("FRI") rotated -90°, framed tightly in H1's lower notch!
+f_day = ImageFont.truetype(FONT_BOLD, 17 * SS)
+day_tmp = Image.new("RGBA", (70 * SS, 24 * SS), (0, 0, 0, 0))
+ImageDraw.Draw(day_tmp).text((35 * SS, 12 * SS), "FRI", font=f_day, fill=(*C_SEC, 235), anchor="mm")
 day_rot = day_tmp.rotate(90, resample=Image.Resampling.BICUBIC, expand=True)
-img.alpha_composite(day_rot, (int(134 * SS - day_rot.width / 2), int(306 * SS - day_rot.height / 2)))
+img.alpha_composite(day_rot, (int(142 * SS - day_rot.width / 2), int(298 * SS - day_rot.height / 2)))
 
-# 4. Top-right Seconds ("00") tall slim silver-gray
-sec = make_tall_text("00", FONT_REG, 84, (*GRAY_SEC, 255), scale_x=0.72, scale_y=1.42)
-img.alpha_composite(sec, (int(284 * SS - sec.width / 2), int(126 * SS - sec.height / 2)))
+# 4. Seconds ("00") — NO quote marks, EXACT same width (124 px) as minutes, top aligned with H1/H2!
+sec = make_exact_box_glyph("00", FONT_BOLD, 124, 118, (*C_SEC, 235))
+img.alpha_composite(sec, (244 * SS, TOP_Y * SS))
 
-# Italic orange double-quote marks (") right beside seconds
-d = ImageDraw.Draw(img)
-for qx in (326, 336):
-    d.polygon([
-        ((qx + 2) * SS, 92 * SS),
-        ((qx + 7) * SS, 92 * SS),
-        ((qx + 4) * SS, 108 * SS),
-        ((qx - 1) * SS, 108 * SS),
-    ], fill=(*ORANGE, 255))
-
-# 5. Bottom-right Minutes ("28") tall vibrant volt acid-lime
-mn = make_tall_text("28", FONT_REG, 128, (*VOLT, 255), scale_x=0.72, scale_y=1.50)
-img.alpha_composite(mn, (int(296 * SS - mn.width / 2), int(274 * SS - mn.height / 2)))
+# 5. Minutes ("28") — EXACT same width (124 px) as seconds, bottom aligned with H1/H2!
+mn = make_exact_box_glyph("28", FONT_BOLD, 124, 148, (*C_MIN, 255))
+img.alpha_composite(mn, (244 * SS, (BOT_Y - 148) * SS))
 
 # 6. Bottom centered battery icon + "80%"
-bat_ss = bat_ic.resize((18 * SS, 18 * SS), Image.Resampling.LANCZOS)
-img.alpha_composite(bat_ss, (int(196 * SS), int(396 * SS - 9 * SS)))
-f_bat = ImageFont.truetype(FONT_BOLD, 18 * SS)
-d.text((220 * SS, 396 * SS), "80%", font=f_bat, fill=(*GRAY_SEC, 240), anchor="lm")
+bat_tinted = Image.new("RGBA", bat_ic.size, (0, 0, 0, 0))
+src_p, dst_p = bat_ic.load(), bat_tinted.load()
+for yy in range(bat_ic.height):
+    for xx in range(bat_ic.width):
+        a = src_p[xx, yy][3]
+        if a:
+            dst_p[xx, yy] = (*C_SEC, a)
+bat_ss = bat_tinted.resize((18 * SS, 18 * SS), Image.Resampling.LANCZOS)
+img.alpha_composite(bat_ss, (194 * SS, (394 - 9) * SS))
+d = ImageDraw.Draw(img)
+f_bat = ImageFont.truetype(FONT_BOLD, 19 * SS)
+d.text((218 * SS, 394 * SS), "80%", font=f_bat, fill=(*C_SEC, 240), anchor="lm")
 
 # Circular mask
 mask = Image.new("L", (SIZE * SS, SIZE * SS), 0)
@@ -109,4 +105,4 @@ out.paste(img, (0, 0), mask)
 out_final = out.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
 out_final.save(os.path.join(DRAWABLE_DIR, "preview.png"))
 
-print("TicBig2 assets and preview generated!")
+print("TicBig2 v1.1.0 preview generated!")

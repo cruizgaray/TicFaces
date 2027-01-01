@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicArc</string>
+    <string name="theme_color_label">Color</string>
+    <string name="color_lime">Verde Lima</string>
+    <string name="color_cyan">Cian Eléctrico</string>
+    <string name="color_orange">Naranja</string>
+    <string name="color_sandstone">Sandstone</string>
+    <string name="color_lavender">Lavanda</string>
+    <string name="color_coral">Coral</string>
+    <string name="comp_bottom">Métrica inferior</string>
+</resources>

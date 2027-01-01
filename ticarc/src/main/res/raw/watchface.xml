@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="ANALOG" />
+    <Metadata key="PREVIEW_TIME" value="12:22:45" />
+
+    <UserConfigurations>
+        <ColorConfiguration id="themeColor" displayName="theme_color_label" defaultValue="lime">
+            <!-- 0: main accent (ticks, segments, shoe, icon) | 1: bright accent (hand strip, seconds, day) | 2: secondary | 3: main text -->
+            <ColorOption id="lime" displayName="color_lime" colors="#FF78D622 #FFB5EC7C #FF3E6B1A #FFF0F4F0" />
+            <ColorOption id="cyan" displayName="color_cyan" colors="#FF00C8E8 #FF7BE5F5 #FF165B6B #FFF0F9FC" />
+            <ColorOption id="orange" displayName="color_orange" colors="#FFFF7A1A #FFFFB370 #FF7A3810 #FFFFF5EE" />
+            <ColorOption id="sandstone" displayName="color_sandstone" colors="#FFD4B483 #FFEED9B7 #FF69553B #FFF7F2E8" />
+            <ColorOption id="lavender" displayName="color_lavender" colors="#FFA594F9 #FFCFC6FC #FF493E7A #FFF5F3FF" />
+            <ColorOption id="coral" displayName="color_coral" colors="#FFFF5E62 #FFFFA2A4 #FF7A282A #FFFFF2F2" />
+        </ColorConfiguration>
+    </UserConfigurations>
+
+    <Scene backgroundColor="#FF000000">
+        <!-- Esfera mate oscura + 48 marcas de minuto + numerales pares (12, 2, 4, 8, 10) + base circular inferior -->
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="120" />
+            <Image resource="bg_dial" />
+        </PartImage>
+
+        <!-- 12 marcas de hora teñidas con el color del tema -->
+        <PartImage x="0" y="0" width="450" height="450" alpha="245" tintColor="[CONFIGURATION.themeColor.0]">
+            <Variant mode="AMBIENT" target="alpha" value="90" />
+            <Image resource="ticks_hour" />
+        </PartImage>
+
+        <!-- Pista oscura para los 8 segmentos del arco -->
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="arc_track" />
+        </PartImage>
+
+        <!-- 8 segmentos vivos de progreso de pasos (STEP_PERCENT) -->
+        <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="[CONFIGURATION.themeColor.0]">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Transform target="alpha" value="([STEP_PERCENT] &gt;= 1) ? 255 : 0" />
+            <Image resource="seg_0" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="[CONFIGURATION.themeColor.0]">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Transform target="alpha" value="([STEP_PERCENT] &gt;= 13) ? 255 : 0" />
+            <Image resource="seg_1" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="[CONFIGURATION.themeColor.0]">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Transform target="alpha" value="([STEP_PERCENT] &gt;= 25) ? 255 : 0" />
+            <Image resource="seg_2" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="[CONFIGURATION.themeColor.0]">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Transform target="alpha" value="([STEP_PERCENT] &gt;= 38) ? 255 : 0" />
+            <Image resource="seg_3" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="[CONFIGURATION.themeColor.0]">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Transform target="alpha" value="([STEP_PERCENT] &gt;= 50) ? 255 : 0" />
+            <Image resource="seg_4" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="[CONFIGURATION.themeColor.0]">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Transform target="alpha" value="([STEP_PERCENT] &gt;= 63) ? 255 : 0" />
+            <Image resource="seg_5" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="[CONFIGURATION.themeColor.0]">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Transform target="alpha" value="([STEP_PERCENT] &gt;= 75) ? 255 : 0" />
+            <Image resource="seg_6" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="[CONFIGURATION.themeColor.0]">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Transform target="alpha" value="([STEP_PERCENT] &gt;= 88) ? 255 : 0" />
+            <Image resource="seg_7" />
+        </PartImage>
+
+        <!-- Icono de zapatilla deportiva junto al inicio del arco -->
+        <PartImage x="126" y="294" width="26" height="26" alpha="250" tintColor="[CONFIGURATION.themeColor.0]">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="ic_shoe" />
+        </PartImage>
+
+        <!-- Fecha curvada inferior: DIA_SEMANA, DD -->
+        <PartText x="47" y="47" width="356" height="356" alpha="245">
+            <Variant mode="AMBIENT" target="alpha" value="110" />
+            <TextCircular centerX="178" centerY="178" width="356" height="356"
+                startAngle="225" endAngle="135" direction="COUNTER_CLOCKWISE" align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="15" weight="NORMAL" color="[CONFIGURATION.themeColor.3]">
+                    <Upper>
+                        <Template>%s, %s<Parameter expression="[DAY_OF_WEEK_F]" /><Parameter expression="[DAY]" /></Template>
+                    </Upper>
+                </Font>
+            </TextCircular>
+        </PartText>
+
+        <!-- COMPLICACIÓN INFERIOR (circular, editable: por defecto Batería; ideal para Pulso, Billetera, Clima) -->
+        <ComplicationSlot slotId="1" name="comp_bottom" displayName="comp_bottom"
+            x="179" y="260" width="92" height="92"
+            supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+            <BoundingOval x="0" y="0" width="92" height="92" />
+            <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="SHORT_TEXT" />
+            <Complication type="SHORT_TEXT">
+                <PartImage x="36" y="13" width="20" height="20" alpha="245" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+                <PartText x="8" y="34" width="76" height="30" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="[CONFIGURATION.themeColor.3]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartText x="10" y="61" width="72" height="18" alpha="200">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="SYNC_TO_DEVICE" size="11" weight="BOLD" color="[CONFIGURATION.themeColor.1]">
+                            <Upper>
+                                <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                            </Upper>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartImage x="36" y="13" width="20" height="20" alpha="245" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+                <PartText x="8" y="34" width="76" height="30" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="[CONFIGURATION.themeColor.3]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartText x="10" y="61" width="72" height="18" alpha="200">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="SYNC_TO_DEVICE" size="11" weight="BOLD" color="[CONFIGURATION.themeColor.1]">
+                            <Upper>
+                                <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                            </Upper>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="30" y="30" width="32" height="32" alpha="245" tintColor="[CONFIGURATION.themeColor.0]">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="30" y="30" width="32" height="32" alpha="245">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- MANECILLAS ANALÓGICAS -->
+        <AnalogClock x="0" y="0" width="450" height="450">
+            <!-- Hora -->
+            <HourHand resource="hand_hour" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" />
+            <!-- Minuto (base blanca + inserto acento) -->
+            <MinuteHand resource="hand_min" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" />
+            <MinuteHand resource="hand_min_accent" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" tintColor="[CONFIGURATION.themeColor.1]">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+            </MinuteHand>
+            <!-- Segundero fino en color acento brillante -->
+            <SecondHand resource="hand_sec" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" tintColor="[CONFIGURATION.themeColor.1]">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+            </SecondHand>
+        </AnalogClock>
+
+        <!-- Pivote central blanco con punto rojo -->
+        <PartDraw x="219" y="219" width="12" height="12" alpha="255">
+            <Ellipse x="0" y="0" width="12" height="12">
+                <Fill color="#FFF5F5F5" />
+            </Ellipse>
+            <Ellipse x="3" y="3" width="6" height="6">
+                <Fill color="#FFEB4034" />
+            </Ellipse>
+        </PartDraw>
+    </Scene>
+</WatchFace>

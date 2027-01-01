@@ -40,14 +40,14 @@
             </RoundRectangle>
         </PartDraw>
 
-        <!-- Icono deportivo corredor arriba al centro -->
-        <PartImage x="210" y="46" width="30" height="30" alpha="245" tintColor="[CONFIGURATION.themeColor.1]">
+        <!-- Icono deportivo corredor arriba (despejado de HH gigante) -->
+        <PartImage x="168" y="36" width="30" height="30" alpha="245" tintColor="[CONFIGURATION.themeColor.1]">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Image resource="ic_runner" />
         </PartImage>
 
         <!-- FECHA SUPERIOR IZQUIERDA (ej. JUE 31) -->
-        <PartText x="86" y="70" width="120" height="32" alpha="245">
+        <PartText x="70" y="70" width="120" height="32" alpha="245">
             <Variant mode="AMBIENT" target="alpha" value="125" />
             <Text align="CENTER">
                 <Font family="barlow_condensed_bold" size="24" weight="BOLD" color="[CONFIGURATION.themeColor.3]">
@@ -59,110 +59,109 @@
         </PartText>
 
         <!-- =========================================================
-             DERECHA: HORA 3D APILADA (HH fondo -> MM superpuesto -> ss frente)
+             DERECHA: HORA 3D XL FULL-HEIGHT (HH fondo -> MM superpuesto -> ss frente)
              Con 3 tonos del mismo color principal (themeColor.0, .1, .2)
              ========================================================= -->
 
         <!-- 1. HORA (HH) — capa posterior, tono profundo (themeColor.0) -->
-        <DigitalClock x="213" y="68" width="194" height="156" alpha="160">
+        <DigitalClock x="194" y="37" width="204" height="184" alpha="165">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
-                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FF000000" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="204" height="184">
+                <Font family="barlow_condensed_bold" size="210" weight="BOLD" color="#FF000000" />
             </TimeText>
         </DigitalClock>
-        <DigitalClock x="210" y="65" width="194" height="156" alpha="230">
+        <DigitalClock x="191" y="33" width="204" height="184" alpha="235">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
-                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FF0F1A26" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="204" height="184">
+                <Font family="barlow_condensed_bold" size="210" weight="BOLD" color="#FF0F1A26" />
             </TimeText>
         </DigitalClock>
-        <DigitalClock x="208" y="63" width="194" height="156" alpha="235">
+        <DigitalClock x="188" y="30" width="204" height="184" alpha="235">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
-                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FF1C2E42" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="204" height="184">
+                <Font family="barlow_condensed_bold" size="210" weight="BOLD" color="#FF1C2E42" />
             </TimeText>
         </DigitalClock>
-        <DigitalClock x="205" y="59" width="194" height="156" alpha="115">
+        <DigitalClock x="185" y="27" width="204" height="184" alpha="120">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
-                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FFFFFFFF" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="204" height="184">
+                <Font family="barlow_condensed_bold" size="210" weight="BOLD" color="#FFFFFFFF" />
             </TimeText>
         </DigitalClock>
-        <DigitalClock x="206" y="60" width="194" height="156" alpha="255">
+        <DigitalClock x="186" y="28" width="204" height="184" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="165" />
-            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
-                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="[CONFIGURATION.themeColor.0]" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="204" height="184">
+                <Font family="barlow_condensed_bold" size="210" weight="BOLD" color="[CONFIGURATION.themeColor.0]" />
             </TimeText>
         </DigitalClock>
 
         <!-- 2. MINUTO (MM) — capa intermedia, superpuesto ligeramente sobre HH, tono vibrante (themeColor.1) -->
-        <!-- Sombra proyectada superior e inferior sobre HH para realzar la profundidad 3D -->
-        <DigitalClock x="206" y="141" width="194" height="156" alpha="175">
+        <DigitalClock x="186" y="148" width="204" height="184" alpha="180">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
-                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FF000000" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="204" height="184">
+                <Font family="barlow_condensed_bold" size="210" weight="BOLD" color="#FF000000" />
             </TimeText>
         </DigitalClock>
-        <DigitalClock x="213" y="154" width="194" height="156" alpha="185">
+        <DigitalClock x="195" y="164" width="204" height="184" alpha="190">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
-                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FF000000" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="204" height="184">
+                <Font family="barlow_condensed_bold" size="210" weight="BOLD" color="#FF000000" />
             </TimeText>
         </DigitalClock>
-        <DigitalClock x="210" y="150" width="194" height="156" alpha="235">
+        <DigitalClock x="191" y="159" width="204" height="184" alpha="235">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
-                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FF0E1824" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="204" height="184">
+                <Font family="barlow_condensed_bold" size="210" weight="BOLD" color="#FF0E1824" />
             </TimeText>
         </DigitalClock>
-        <DigitalClock x="208" y="148" width="194" height="156" alpha="240">
+        <DigitalClock x="188" y="156" width="204" height="184" alpha="240">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
-                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FF1E3248" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="204" height="184">
+                <Font family="barlow_condensed_bold" size="210" weight="BOLD" color="#FF1E3248" />
             </TimeText>
         </DigitalClock>
-        <DigitalClock x="205" y="145" width="194" height="156" alpha="130">
+        <DigitalClock x="185" y="153" width="204" height="184" alpha="130">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
-                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FFFFFFFF" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="204" height="184">
+                <Font family="barlow_condensed_bold" size="210" weight="BOLD" color="#FFFFFFFF" />
             </TimeText>
         </DigitalClock>
-        <DigitalClock x="206" y="146" width="194" height="156" alpha="255">
+        <DigitalClock x="186" y="154" width="204" height="184" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="180" />
-            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
-                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="[CONFIGURATION.themeColor.1]" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="204" height="184">
+                <Font family="barlow_condensed_bold" size="210" weight="BOLD" color="[CONFIGURATION.themeColor.1]" />
             </TimeText>
         </DigitalClock>
 
         <!-- 3. SEGUNDOS (ss) — capa frontal, tono claro pastel (themeColor.2) -->
-        <DigitalClock x="252" y="264" width="102" height="54" alpha="160">
+        <DigitalClock x="224" y="312" width="128" height="80" alpha="165">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="ss" align="CENTER" x="0" y="0" width="102" height="54">
-                <Font family="barlow_condensed_bold" size="46" weight="BOLD" color="#FF000000" />
+            <TimeText format="ss" align="CENTER" x="0" y="0" width="128" height="80">
+                <Font family="barlow_condensed_bold" size="78" weight="BOLD" color="#FF000000" />
             </TimeText>
         </DigitalClock>
-        <DigitalClock x="256" y="271" width="102" height="54" alpha="185">
+        <DigitalClock x="229" y="321" width="128" height="80" alpha="190">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="ss" align="CENTER" x="0" y="0" width="102" height="54">
-                <Font family="barlow_condensed_bold" size="46" weight="BOLD" color="#FF000000" />
+            <TimeText format="ss" align="CENTER" x="0" y="0" width="128" height="80">
+                <Font family="barlow_condensed_bold" size="78" weight="BOLD" color="#FF000000" />
             </TimeText>
         </DigitalClock>
-        <DigitalClock x="254" y="269" width="102" height="54" alpha="235">
+        <DigitalClock x="226" y="318" width="128" height="80" alpha="235">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="ss" align="CENTER" x="0" y="0" width="102" height="54">
-                <Font family="barlow_condensed_bold" size="46" weight="BOLD" color="#FF172638" />
+            <TimeText format="ss" align="CENTER" x="0" y="0" width="128" height="80">
+                <Font family="barlow_condensed_bold" size="78" weight="BOLD" color="#FF172638" />
             </TimeText>
         </DigitalClock>
-        <DigitalClock x="251" y="266" width="102" height="54" alpha="130">
+        <DigitalClock x="223" y="315" width="128" height="80" alpha="130">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="ss" align="CENTER" x="0" y="0" width="102" height="54">
-                <Font family="barlow_condensed_bold" size="46" weight="BOLD" color="#FFFFFFFF" />
+            <TimeText format="ss" align="CENTER" x="0" y="0" width="128" height="80">
+                <Font family="barlow_condensed_bold" size="78" weight="BOLD" color="#FFFFFFFF" />
             </TimeText>
         </DigitalClock>
-        <DigitalClock x="252" y="267" width="102" height="54" alpha="255">
+        <DigitalClock x="224" y="316" width="128" height="80" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="ss" align="CENTER" x="0" y="0" width="102" height="54">
-                <Font family="barlow_condensed_bold" size="46" weight="BOLD" color="[CONFIGURATION.themeColor.2]" />
+            <TimeText format="ss" align="CENTER" x="0" y="0" width="128" height="80">
+                <Font family="barlow_condensed_bold" size="78" weight="BOLD" color="[CONFIGURATION.themeColor.2]" />
             </TimeText>
         </DigitalClock>
 

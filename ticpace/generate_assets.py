@@ -165,17 +165,17 @@ bd.rounded_rectangle((56*SS, 173*SS, 158*SS, 181*SS), radius=4*SS, fill=(*AMBER,
 bd.rounded_rectangle((56*SS, 246*SS, 132*SS, 254*SS), radius=4*SS, fill=(*BAR_BLUE, 240))
 prev.alpha_composite(finish(bars))
 
-# Top-center runner icon
-prev.alpha_composite(tint(ic_runner, MAGENTA), (210, 46))
+# Top-center runner icon shifted slightly left to clear giant HH digits
+prev.alpha_composite(tint(ic_runner, MAGENTA), (168, 36))
 
 dp = ImageDraw.Draw(prev)
 f_date = ImageFont.truetype(FONT_BOLD, 24)
-f_time = ImageFont.truetype(FONT_BOLD, 146)
-f_sec = ImageFont.truetype(FONT_BOLD, 46)
+f_time = ImageFont.truetype(FONT_BOLD, 210)
+f_sec = ImageFont.truetype(FONT_BOLD, 78)
 f_val = ImageFont.truetype(FONT_BOLD, 27)
 
 # Top-left date
-dp.text((146, 86), "JUE 31", font=f_date, fill=(*WHITE, 245), anchor="mm")
+dp.text((130, 86), "JUE 31", font=f_date, fill=(*WHITE, 245), anchor="mm")
 
 # Left 3 metric rows
 prev.alpha_composite(ic_timer, (62, 136))
@@ -219,10 +219,10 @@ def draw_3d_text(canvas, pos, text, font, face_rgb, extrude=6, cast_up=0):
     canvas.alpha_composite(layer)
 
 
-# Right giant stacked 3D time (10 / 12 overlapping / 17 seconds)
-draw_3d_text(prev, (303, 138), "10", f_time, HH_COLOR, extrude=6, cast_up=0)
-draw_3d_text(prev, (303, 224), "12", f_time, MM_COLOR, extrude=7, cast_up=5)
-draw_3d_text(prev, (303, 294), "17", f_sec, SS_COLOR, extrude=4, cast_up=3)
+# Right giant XL full-height stacked 3D time (10 / 12 overlapping / 17 seconds)
+draw_3d_text(prev, (288, 120), "10", f_time, HH_COLOR, extrude=7, cast_up=0)
+draw_3d_text(prev, (288, 246), "12", f_time, MM_COLOR, extrude=8, cast_up=6)
+draw_3d_text(prev, (288, 356), "17", f_sec, SS_COLOR, extrude=5, cast_up=4)
 
 # Circular mask
 mask_ss = Image.new("L", (SIZE * 4, SIZE * 4), 0)

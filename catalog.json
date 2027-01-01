@@ -1,5 +1,5 @@
 {
-  "version": 27,
+  "version": 28,
   "updated": "2026-12-31",
   "faces": [
     {
@@ -159,7 +159,7 @@
       "id": "ticbig2",
       "packageName": "com.ticwatch.ticbig2",
       "name": "TicBig2",
-      "subtitle": "Ultra-tall editorial · Volt/Lime · 6 colors",
+      "subtitle": "3D ultra-tall editorial · 6 colors",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticbig2-release.apk",
       "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticbig2/src/main/res/drawable-nodpi/preview.png"
     },

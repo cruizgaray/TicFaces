@@ -36,24 +36,284 @@
             </Text>
         </PartText>
 
-        <!-- H1 (x=82, y=76, 66x282) -->
-        <PartImage x="82" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+        <!-- H1 (x=82, y=76, 66x282) 3D -->
+        <PartImage x="88" y="83" width="66" height="282" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 0) ? 110 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="88" y="83" width="66" height="282" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 1) ? 110 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="88" y="83" width="66" height="282" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 2) ? 110 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="86" y="80" width="66" height="282" alpha="0" tintColor="#FF0E1328">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 0) ? 130 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="86" y="80" width="66" height="282" alpha="0" tintColor="#FF0E1328">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 1) ? 130 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="86" y="80" width="66" height="282" alpha="0" tintColor="#FF0E1328">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 2) ? 130 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="84" y="78" width="66" height="282" alpha="0" tintColor="#FF1E2852">
             <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 0) ? 145 : 0" />
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Image resource="d_0" />
         </PartImage>
-        <PartImage x="82" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+        <PartImage x="84" y="78" width="66" height="282" alpha="0" tintColor="#FF1E2852">
             <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 1) ? 145 : 0" />
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Image resource="d_1" />
         </PartImage>
-        <PartImage x="82" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+        <PartImage x="84" y="78" width="66" height="282" alpha="0" tintColor="#FF1E2852">
             <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 2) ? 145 : 0" />
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Image resource="d_2" />
         </PartImage>
+        <PartImage x="81" y="75" width="66" height="282" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 0) ? 65 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="81" y="75" width="66" height="282" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 1) ? 65 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="81" y="75" width="66" height="282" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 2) ? 65 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="82" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 0) ? 175 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="82" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 1) ? 175 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="82" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
+            <Transform target="alpha" value="((([HOUR_0_23] - ([HOUR_0_23] % 10)) / 10) == 2) ? 175 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
 
-        <!-- H2 (x=158, y=76, 66x282) -->
+        <!-- H2 (x=158, y=76, 66x282) 3D -->
+        <PartImage x="164" y="83" width="66" height="282" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 0) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="164" y="83" width="66" height="282" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 1) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="164" y="83" width="66" height="282" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 2) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="164" y="83" width="66" height="282" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 3) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="164" y="83" width="66" height="282" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 4) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="164" y="83" width="66" height="282" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 5) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="164" y="83" width="66" height="282" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 6) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_6" />
+        </PartImage>
+        <PartImage x="164" y="83" width="66" height="282" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 7) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_7" />
+        </PartImage>
+        <PartImage x="164" y="83" width="66" height="282" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 8) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_8" />
+        </PartImage>
+        <PartImage x="164" y="83" width="66" height="282" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 9) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_9" />
+        </PartImage>
+        <PartImage x="162" y="80" width="66" height="282" alpha="0" tintColor="#FF0E1328">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 0) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="162" y="80" width="66" height="282" alpha="0" tintColor="#FF0E1328">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 1) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="162" y="80" width="66" height="282" alpha="0" tintColor="#FF0E1328">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 2) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="162" y="80" width="66" height="282" alpha="0" tintColor="#FF0E1328">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 3) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="162" y="80" width="66" height="282" alpha="0" tintColor="#FF0E1328">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 4) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="162" y="80" width="66" height="282" alpha="0" tintColor="#FF0E1328">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 5) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="162" y="80" width="66" height="282" alpha="0" tintColor="#FF0E1328">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 6) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_6" />
+        </PartImage>
+        <PartImage x="162" y="80" width="66" height="282" alpha="0" tintColor="#FF0E1328">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 7) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_7" />
+        </PartImage>
+        <PartImage x="162" y="80" width="66" height="282" alpha="0" tintColor="#FF0E1328">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 8) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_8" />
+        </PartImage>
+        <PartImage x="162" y="80" width="66" height="282" alpha="0" tintColor="#FF0E1328">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 9) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_9" />
+        </PartImage>
+        <PartImage x="160" y="78" width="66" height="282" alpha="0" tintColor="#FF222D59">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 0) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="160" y="78" width="66" height="282" alpha="0" tintColor="#FF222D59">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 1) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="160" y="78" width="66" height="282" alpha="0" tintColor="#FF222D59">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 2) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="160" y="78" width="66" height="282" alpha="0" tintColor="#FF222D59">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 3) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="160" y="78" width="66" height="282" alpha="0" tintColor="#FF222D59">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 4) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="160" y="78" width="66" height="282" alpha="0" tintColor="#FF222D59">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 5) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="160" y="78" width="66" height="282" alpha="0" tintColor="#FF222D59">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 6) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_6" />
+        </PartImage>
+        <PartImage x="160" y="78" width="66" height="282" alpha="0" tintColor="#FF222D59">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 7) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_7" />
+        </PartImage>
+        <PartImage x="160" y="78" width="66" height="282" alpha="0" tintColor="#FF222D59">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 8) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_8" />
+        </PartImage>
+        <PartImage x="160" y="78" width="66" height="282" alpha="0" tintColor="#FF222D59">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 9) ? 235 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_9" />
+        </PartImage>
+        <PartImage x="157" y="75" width="66" height="282" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 0) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="157" y="75" width="66" height="282" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 1) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="157" y="75" width="66" height="282" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 2) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="157" y="75" width="66" height="282" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 3) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="157" y="75" width="66" height="282" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 4) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="157" y="75" width="66" height="282" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 5) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="157" y="75" width="66" height="282" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 6) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_6" />
+        </PartImage>
+        <PartImage x="157" y="75" width="66" height="282" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 7) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_7" />
+        </PartImage>
+        <PartImage x="157" y="75" width="66" height="282" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 8) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_8" />
+        </PartImage>
+        <PartImage x="157" y="75" width="66" height="282" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([HOUR_0_23] % 10) == 9) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_9" />
+        </PartImage>
         <PartImage x="158" y="76" width="66" height="282" alpha="0" tintColor="[CONFIGURATION.themeColor.0]">
             <Transform target="alpha" value="(([HOUR_0_23] % 10) == 0) ? 255 : 0" />
             <Variant mode="AMBIENT" target="alpha" value="0" />
@@ -105,7 +365,97 @@
             <Image resource="d_9" />
         </PartImage>
 
-        <!-- S1 (x=244, y=76, 60x120) -->
+        <!-- S1 (x=244, y=76, 60x120) 3D -->
+        <PartImage x="248" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 0) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="248" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 1) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="248" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 2) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="248" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 3) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="248" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 4) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="248" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 5) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="246" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 0) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="246" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 1) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="246" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 2) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="246" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 3) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="246" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 4) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="246" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 5) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="243" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 0) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="243" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 1) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="243" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 2) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="243" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 3) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="243" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 4) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="243" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 5) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
         <PartImage x="244" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
             <Transform target="alpha" value="((([SECOND] - ([SECOND] % 10)) / 10) == 0) ? 235 : 0" />
             <Variant mode="AMBIENT" target="alpha" value="0" />
@@ -137,7 +487,157 @@
             <Image resource="d_5" />
         </PartImage>
 
-        <!-- S2 (x=312, y=76, 60x120) -->
+        <!-- S2 (x=312, y=76, 60x120) 3D -->
+        <PartImage x="316" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([SECOND] % 10) == 0) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="316" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([SECOND] % 10) == 1) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="316" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([SECOND] % 10) == 2) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="316" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([SECOND] % 10) == 3) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="316" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([SECOND] % 10) == 4) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="316" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([SECOND] % 10) == 5) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="316" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([SECOND] % 10) == 6) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_6" />
+        </PartImage>
+        <PartImage x="316" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([SECOND] % 10) == 7) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_7" />
+        </PartImage>
+        <PartImage x="316" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([SECOND] % 10) == 8) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_8" />
+        </PartImage>
+        <PartImage x="316" y="81" width="60" height="120" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([SECOND] % 10) == 9) ? 135 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_9" />
+        </PartImage>
+        <PartImage x="314" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="(([SECOND] % 10) == 0) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="314" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="(([SECOND] % 10) == 1) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="314" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="(([SECOND] % 10) == 2) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="314" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="(([SECOND] % 10) == 3) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="314" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="(([SECOND] % 10) == 4) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="314" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="(([SECOND] % 10) == 5) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="314" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="(([SECOND] % 10) == 6) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_6" />
+        </PartImage>
+        <PartImage x="314" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="(([SECOND] % 10) == 7) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_7" />
+        </PartImage>
+        <PartImage x="314" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="(([SECOND] % 10) == 8) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_8" />
+        </PartImage>
+        <PartImage x="314" y="79" width="60" height="120" alpha="0" tintColor="#FF111830">
+            <Transform target="alpha" value="(([SECOND] % 10) == 9) ? 215 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_9" />
+        </PartImage>
+        <PartImage x="311" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([SECOND] % 10) == 0) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="311" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([SECOND] % 10) == 1) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="311" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([SECOND] % 10) == 2) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="311" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([SECOND] % 10) == 3) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="311" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([SECOND] % 10) == 4) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="311" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([SECOND] % 10) == 5) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="311" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([SECOND] % 10) == 6) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_6" />
+        </PartImage>
+        <PartImage x="311" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([SECOND] % 10) == 7) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_7" />
+        </PartImage>
+        <PartImage x="311" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([SECOND] % 10) == 8) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_8" />
+        </PartImage>
+        <PartImage x="311" y="75" width="60" height="120" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([SECOND] % 10) == 9) ? 100 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_9" />
+        </PartImage>
         <PartImage x="312" y="76" width="60" height="120" alpha="0" tintColor="[CONFIGURATION.themeColor.2]">
             <Transform target="alpha" value="(([SECOND] % 10) == 0) ? 235 : 0" />
             <Variant mode="AMBIENT" target="alpha" value="0" />
@@ -189,7 +689,127 @@
             <Image resource="d_9" />
         </PartImage>
 
-        <!-- M1 (x=244, y=210, 60x148) -->
+        <!-- M1 (x=244, y=210, 60x148) 3D -->
+        <PartImage x="249" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 0) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="249" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 1) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="249" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 2) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="249" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 3) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="249" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 4) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="249" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 5) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="247" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 0) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="247" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 1) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="247" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 2) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="247" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 3) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="247" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 4) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="247" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 5) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="245" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 0) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="245" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 1) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="245" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 2) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="245" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 3) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="245" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 4) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="245" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 5) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="243" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 0) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="243" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 1) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="243" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 2) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="243" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 3) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="243" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 4) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="243" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 5) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
         <PartImage x="244" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
             <Transform target="alpha" value="((([MINUTE] - ([MINUTE] % 10)) / 10) == 0) ? 255 : 0" />
             <Variant mode="AMBIENT" target="alpha" value="0" />
@@ -221,7 +841,207 @@
             <Image resource="d_5" />
         </PartImage>
 
-        <!-- M2 (x=312, y=210, 60x148) -->
+        <!-- M2 (x=312, y=210, 60x148) 3D -->
+        <PartImage x="317" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 0) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="317" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 1) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="317" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 2) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="317" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 3) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="317" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 4) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="317" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 5) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="317" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 6) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_6" />
+        </PartImage>
+        <PartImage x="317" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 7) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_7" />
+        </PartImage>
+        <PartImage x="317" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 8) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_8" />
+        </PartImage>
+        <PartImage x="317" y="216" width="60" height="148" alpha="0" tintColor="#FF000000">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 9) ? 145 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_9" />
+        </PartImage>
+        <PartImage x="315" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 0) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="315" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 1) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="315" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 2) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="315" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 3) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="315" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 4) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="315" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 5) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="315" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 6) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_6" />
+        </PartImage>
+        <PartImage x="315" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 7) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_7" />
+        </PartImage>
+        <PartImage x="315" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 8) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_8" />
+        </PartImage>
+        <PartImage x="315" y="214" width="60" height="148" alpha="0" tintColor="#FF101830">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 9) ? 225 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_9" />
+        </PartImage>
+        <PartImage x="313" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 0) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="313" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 1) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="313" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 2) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="313" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 3) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="313" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 4) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="313" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 5) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="313" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 6) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_6" />
+        </PartImage>
+        <PartImage x="313" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 7) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_7" />
+        </PartImage>
+        <PartImage x="313" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 8) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_8" />
+        </PartImage>
+        <PartImage x="313" y="212" width="60" height="148" alpha="0" tintColor="#FF212E58">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 9) ? 230 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_9" />
+        </PartImage>
+        <PartImage x="311" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 0) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_0" />
+        </PartImage>
+        <PartImage x="311" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 1) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_1" />
+        </PartImage>
+        <PartImage x="311" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 2) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_2" />
+        </PartImage>
+        <PartImage x="311" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 3) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_3" />
+        </PartImage>
+        <PartImage x="311" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 4) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_4" />
+        </PartImage>
+        <PartImage x="311" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 5) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_5" />
+        </PartImage>
+        <PartImage x="311" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 6) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_6" />
+        </PartImage>
+        <PartImage x="311" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 7) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_7" />
+        </PartImage>
+        <PartImage x="311" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 8) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_8" />
+        </PartImage>
+        <PartImage x="311" y="209" width="60" height="148" alpha="0" tintColor="#FFFFFFFF">
+            <Transform target="alpha" value="(([MINUTE] % 10) == 9) ? 115 : 0" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="d_9" />
+        </PartImage>
         <PartImage x="312" y="210" width="60" height="148" alpha="0" tintColor="[CONFIGURATION.themeColor.1]">
             <Transform target="alpha" value="(([MINUTE] % 10) == 0) ? 255 : 0" />
             <Variant mode="AMBIENT" target="alpha" value="0" />

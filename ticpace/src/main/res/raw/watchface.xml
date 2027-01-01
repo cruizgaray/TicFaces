@@ -5,13 +5,13 @@
 
     <UserConfigurations>
         <ColorConfiguration id="themeColor" displayName="theme_color_label" defaultValue="ice">
-            <!-- 0: main time digits | 1: runner accent | 2: progress bars | 3: labels & values -->
-            <ColorOption id="ice" displayName="color_ice" colors="#FFCFE3FA #FFF43F9E #FF38BDF8 #FFF8FAFC" />
-            <ColorOption id="volt" displayName="color_volt" colors="#FFD4FF26 #FFFF6B1A #FF34D399 #FFFFFFFF" />
-            <ColorOption id="sandstone" displayName="color_sandstone" colors="#FFE6C29F #FFE07A5F #FFD4A56A #FFF5ECE0" />
-            <ColorOption id="blue" displayName="color_blue" colors="#FF93C5FD #FF22D3EE #FF3B82F6 #FFF0F9FF" />
-            <ColorOption id="coral" displayName="color_coral" colors="#FFFDA4AF #FFF43F5E #FFFBBF24 #FFFFF1F2" />
-            <ColorOption id="mint" displayName="color_mint" colors="#FF86EFAC #FF2DD4BF #FFFACC15 #FFF0FDF4" />
+            <!-- 0: HH deep tone | 1: MM vibrant primary tone | 2: ss light highlight tone | 3: crisp labels -->
+            <ColorOption id="ice" displayName="color_ice" colors="#FF2B6FA3 #FF68B5F0 #FFCFE9FF #FFF8FAFC" />
+            <ColorOption id="volt" displayName="color_volt" colors="#FF4C8C14 #FF8BE028 #FFD9FF9E #FFF8FAFC" />
+            <ColorOption id="sandstone" displayName="color_sandstone" colors="#FF8A653F #FFD4A574 #FFF3DFC3 #FFFAF5EC" />
+            <ColorOption id="coral" displayName="color_coral" colors="#FFA62E44 #FFF45B78 #FFFFC2CE #FFFFF5F6" />
+            <ColorOption id="lavender" displayName="color_lavender" colors="#FF5B47A8 #FF9D87F5 #FFDCD4FF #FFF6F4FF" />
+            <ColorOption id="amber" displayName="color_amber" colors="#FFA84E10 #FFFF8C2E #FFFFD4A3 #FFFFF8F0" />
         </ColorConfiguration>
     </UserConfigurations>
 
@@ -36,7 +36,7 @@
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <RoundRectangle x="0" y="0" width="122" height="8" cornerRadius="4">
                 <Transform target="width" value="([STEP_PERCENT] * 1.22)" />
-                <Fill color="[CONFIGURATION.themeColor.2]" />
+                <Fill color="[CONFIGURATION.themeColor.1]" />
             </RoundRectangle>
         </PartDraw>
 
@@ -58,25 +58,111 @@
             </Text>
         </PartText>
 
-        <!-- DERECHA: HORA DIGITAL GIGANTE APILADA (HH / MM + ss) -->
-        <DigitalClock x="206" y="64" width="194" height="156" alpha="255">
+        <!-- =========================================================
+             DERECHA: HORA 3D APILADA (HH fondo -> MM superpuesto -> ss frente)
+             Con 3 tonos del mismo color principal (themeColor.0, .1, .2)
+             ========================================================= -->
+
+        <!-- 1. HORA (HH) — capa posterior, tono profundo (themeColor.0) -->
+        <DigitalClock x="213" y="68" width="194" height="156" alpha="160">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
+                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FF000000" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="210" y="65" width="194" height="156" alpha="230">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
+                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FF0F1A26" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="208" y="63" width="194" height="156" alpha="235">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
+                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FF1C2E42" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="205" y="59" width="194" height="156" alpha="115">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
+                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FFFFFFFF" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="206" y="60" width="194" height="156" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="165" />
             <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
                 <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="[CONFIGURATION.themeColor.0]" />
             </TimeText>
         </DigitalClock>
 
-        <DigitalClock x="206" y="186" width="194" height="156" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="165" />
+        <!-- 2. MINUTO (MM) — capa intermedia, superpuesto ligeramente sobre HH, tono vibrante (themeColor.1) -->
+        <!-- Sombra proyectada superior e inferior sobre HH para realzar la profundidad 3D -->
+        <DigitalClock x="206" y="141" width="194" height="156" alpha="175">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
             <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
-                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="[CONFIGURATION.themeColor.0]" />
+                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FF000000" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="213" y="154" width="194" height="156" alpha="185">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
+                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FF000000" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="210" y="150" width="194" height="156" alpha="235">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
+                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FF0E1824" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="208" y="148" width="194" height="156" alpha="240">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
+                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FF1E3248" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="205" y="145" width="194" height="156" alpha="130">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
+                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="#FFFFFFFF" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="206" y="146" width="194" height="156" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="180" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="194" height="156">
+                <Font family="barlow_condensed_bold" size="146" weight="BOLD" color="[CONFIGURATION.themeColor.1]" />
             </TimeText>
         </DigitalClock>
 
-        <DigitalClock x="252" y="328" width="102" height="54" alpha="240">
+        <!-- 3. SEGUNDOS (ss) — capa frontal, tono claro pastel (themeColor.2) -->
+        <DigitalClock x="252" y="264" width="102" height="54" alpha="160">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <TimeText format="ss" align="CENTER" x="0" y="0" width="102" height="54">
-                <Font family="barlow_condensed_bold" size="46" weight="BOLD" color="[CONFIGURATION.themeColor.0]" />
+                <Font family="barlow_condensed_bold" size="46" weight="BOLD" color="#FF000000" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="256" y="271" width="102" height="54" alpha="185">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="ss" align="CENTER" x="0" y="0" width="102" height="54">
+                <Font family="barlow_condensed_bold" size="46" weight="BOLD" color="#FF000000" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="254" y="269" width="102" height="54" alpha="235">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="ss" align="CENTER" x="0" y="0" width="102" height="54">
+                <Font family="barlow_condensed_bold" size="46" weight="BOLD" color="#FF172638" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="251" y="266" width="102" height="54" alpha="130">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="ss" align="CENTER" x="0" y="0" width="102" height="54">
+                <Font family="barlow_condensed_bold" size="46" weight="BOLD" color="#FFFFFFFF" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="252" y="267" width="102" height="54" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="ss" align="CENTER" x="0" y="0" width="102" height="54">
+                <Font family="barlow_condensed_bold" size="46" weight="BOLD" color="[CONFIGURATION.themeColor.2]" />
             </TimeText>
         </DigitalClock>
 
@@ -135,7 +221,7 @@
             <BoundingRoundBox x="0" y="0" width="136" height="40" cornerRadius="8" />
             <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" />
             <Complication type="SHORT_TEXT">
-                <PartImage x="4" y="7" width="26" height="26" alpha="245" tintColor="[CONFIGURATION.themeColor.2]">
+                <PartImage x="4" y="7" width="26" height="26" alpha="245" tintColor="[CONFIGURATION.themeColor.1]">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                 </PartImage>
@@ -149,7 +235,7 @@
                 </PartText>
             </Complication>
             <Complication type="RANGED_VALUE">
-                <PartImage x="4" y="7" width="26" height="26" alpha="245" tintColor="[CONFIGURATION.themeColor.2]">
+                <PartImage x="4" y="7" width="26" height="26" alpha="245" tintColor="[CONFIGURATION.themeColor.1]">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                 </PartImage>
@@ -163,7 +249,7 @@
                 </PartText>
             </Complication>
             <Complication type="MONOCHROMATIC_IMAGE">
-                <PartImage x="4" y="6" width="28" height="28" alpha="245" tintColor="[CONFIGURATION.themeColor.2]">
+                <PartImage x="4" y="6" width="28" height="28" alpha="245" tintColor="[CONFIGURATION.themeColor.1]">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                 </PartImage>

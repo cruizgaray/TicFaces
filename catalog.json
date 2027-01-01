@@ -1,5 +1,5 @@
 {
-  "version": 26,
+  "version": 27,
   "updated": "2026-12-31",
   "faces": [
     {
@@ -191,7 +191,7 @@
       "id": "ticpace",
       "packageName": "com.ticwatch.ticpace",
       "name": "TicPace",
-      "subtitle": "Sporty AMOLED · Stacked XL · 3 comp. · 6 colors",
+      "subtitle": "3D stacked tonal · Overlapping MM · 6 colors",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticpace-release.apk",
       "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticpace/src/main/res/drawable-nodpi/preview.png"
     },

@@ -26,10 +26,12 @@ SIZE = 450
 CX = CY = SIZE // 2
 SS = 4
 
-# Default ICE sporty palette (matching reference image!)
-ICE_BLUE = (0xCF, 0xE3, 0xFA)   # themeColor.0 digits
-MAGENTA = (0xF4, 0x3F, 0x9E)    # themeColor.1 runner accent
-BAR_BLUE = (0x38, 0xBD, 0xF8)   # themeColor.2 active bar
+# Default ICE sporty monochromatic 3D palette (3 distinct tones of blue!)
+HH_COLOR = (0x2B, 0x6F, 0xA3)   # themeColor.0 deep steel blue (back layer)
+MM_COLOR = (0x68, 0xB5, 0xF0)   # themeColor.1 vibrant sky blue (middle layer, overlapping HH)
+SS_COLOR = (0xCF, 0xE9, 0xFF)   # themeColor.2 icy pale blue (front layer)
+MAGENTA = (0x68, 0xB5, 0xF0)    # runner icon matches primary accent
+BAR_BLUE = (0x68, 0xB5, 0xF0)   # active steps bar
 WHITE = (0xF8, 0xFA, 0xFC)      # themeColor.3 crisp labels
 
 AMBER = (0xFB, 0xBF, 0x24)
@@ -185,10 +187,42 @@ dp.text((100, 222), "6,420", font=f_val, fill=(*WHITE, 250), anchor="lm")
 prev.alpha_composite(ic_heart, (62, 282))
 dp.text((100, 295), "72", font=f_val, fill=(*WHITE, 250), anchor="lm")
 
-# Right giant stacked time (10 / 12 + 17 seconds)
-dp.text((302, 144), "10", font=f_time, fill=(*ICE_BLUE, 255), anchor="mm")
-dp.text((302, 266), "12", font=f_time, fill=(*ICE_BLUE, 255), anchor="mm")
-dp.text((302, 356), "17", font=f_sec, fill=(*ICE_BLUE, 240), anchor="mm")
+def draw_3d_text(canvas, pos, text, font, face_rgb, extrude=6, cast_up=0):
+    """Draw true layered 3D extruded text with soft cast shadow and crisp specular rim."""
+    from PIL import ImageFilter
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    cx, cy = pos
+
+    # Soft cast shadow behind (and slightly upward for overlapping digits)
+    sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sh)
+    sd.text((cx + extrude * 0.9, cy + extrude * 1.1), text, font=font, fill=(0, 0, 0, 190), anchor="mm")
+    if cast_up > 0:
+        sd.text((cx, cy - cast_up), text, font=font, fill=(0, 0, 0, 165), anchor="mm")
+    sh = sh.filter(ImageFilter.GaussianBlur(5))
+    layer.alpha_composite(sh)
+
+    ld = ImageDraw.Draw(layer)
+    # 3D side extrusion steps (back to front, progressively brighter darkened shade)
+    for step in range(extrude, 0, -1):
+        t = 1.0 - (step / (extrude + 1.0))
+        sr = int(face_rgb[0] * (0.16 + 0.34 * t))
+        sg = int(face_rgb[1] * (0.16 + 0.34 * t))
+        sb = int(face_rgb[2] * (0.18 + 0.36 * t))
+        ld.text((cx + step, cy + step), text, font=font, fill=(sr, sg, sb, 255), anchor="mm")
+
+    # Specular top-left highlight bevel
+    ld.text((cx - 1.3, cy - 1.3), text, font=font, fill=(255, 255, 255, 130), anchor="mm")
+    # Main front face
+    ld.text((cx, cy), text, font=font, fill=(*face_rgb, 255), anchor="mm")
+
+    canvas.alpha_composite(layer)
+
+
+# Right giant stacked 3D time (10 / 12 overlapping / 17 seconds)
+draw_3d_text(prev, (303, 138), "10", f_time, HH_COLOR, extrude=6, cast_up=0)
+draw_3d_text(prev, (303, 224), "12", f_time, MM_COLOR, extrude=7, cast_up=5)
+draw_3d_text(prev, (303, 294), "17", f_sec, SS_COLOR, extrude=4, cast_up=3)
 
 # Circular mask
 mask_ss = Image.new("L", (SIZE * 4, SIZE * 4), 0)

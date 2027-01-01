@@ -29,24 +29,90 @@
             <Image resource="atlas_topo_lines" />
         </PartImage>
 
-        <!-- HORA GRANDE (mitad superior negra AMOLED) -->
-        <DigitalClock x="116" y="18" width="218" height="202" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.12">
+        <!-- HORA GRANDE 3D (mitad superior negra AMOLED) -->
+        <DigitalClock x="123" y="26" width="218" height="202" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.12" alpha="160">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText x="0" y="0" width="218" height="202" format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                <Font family="sans-serif-condensed" size="164" weight="BOLD" color="#FF000000" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="120" y="22" width="218" height="202" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.12" alpha="235">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText x="0" y="0" width="218" height="202" format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                <Font family="sans-serif-condensed" size="164" weight="BOLD" color="#FF181C18" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="118" y="20" width="218" height="202" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.12" alpha="235">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText x="0" y="0" width="218" height="202" format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                <Font family="sans-serif-condensed" size="164" weight="BOLD" color="#FF2E342C" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="115" y="17" width="218" height="202" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.12" alpha="125">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText x="0" y="0" width="218" height="202" format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                <Font family="sans-serif-condensed" size="164" weight="BOLD" color="#FFFFFFFF" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="116" y="18" width="218" height="202" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.12" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="200" />
             <TimeText x="0" y="0" width="218" height="202" format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER">
                 <Font family="sans-serif-condensed" size="164" weight="BOLD" color="[CONFIGURATION.themeColor.0]" />
-                <Variant mode="AMBIENT" target="alpha" value="200" />
             </TimeText>
         </DigitalClock>
 
-        <!-- MINUTOS GRANDES (mitad inferior topográfica) -->
-        <DigitalClock x="116" y="232" width="218" height="196" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.10">
+        <!-- MINUTOS GRANDES 3D (mitad inferior topográfica) -->
+        <DigitalClock x="123" y="240" width="218" height="196" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.10" alpha="185">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText x="0" y="0" width="218" height="196" format="mm" align="CENTER">
+                <Font family="sans-serif-condensed" size="164" weight="BOLD" color="#FF000000" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="120" y="236" width="218" height="196" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.10" alpha="235">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText x="0" y="0" width="218" height="196" format="mm" align="CENTER">
+                <Font family="sans-serif-condensed" size="164" weight="BOLD" color="#FF141814" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="118" y="234" width="218" height="196" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.10" alpha="240">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText x="0" y="0" width="218" height="196" format="mm" align="CENTER">
+                <Font family="sans-serif-condensed" size="164" weight="BOLD" color="#FF2E342E" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="115" y="231" width="218" height="196" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.10" alpha="130">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText x="0" y="0" width="218" height="196" format="mm" align="CENTER">
+                <Font family="sans-serif-condensed" size="164" weight="BOLD" color="#FFFFFFFF" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="116" y="232" width="218" height="196" pivotX="0.5" pivotY="0.5" scaleX="0.96" scaleY="1.10" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="180" />
             <TimeText x="0" y="0" width="218" height="196" format="mm" align="CENTER">
                 <Font family="sans-serif-condensed" size="164" weight="BOLD" color="[CONFIGURATION.themeColor.1]" />
-                <Variant mode="AMBIENT" target="alpha" value="180" />
             </TimeText>
         </DigitalClock>
 
-        <!-- SEGUNDOS (derecha, sobre el horizonte topográfico) -->
-        <DigitalClock x="330" y="236" width="94" height="72">
+        <!-- SEGUNDOS 3D (derecha, sobre el horizonte topográfico) -->
+        <DigitalClock x="334" y="241" width="94" height="72" alpha="170">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText x="0" y="0" width="94" height="72" format="ss" align="START">
+                <Font family="sans-serif-condensed" size="60" weight="BOLD" color="#FF000000" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="332" y="238" width="94" height="72" alpha="235">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText x="0" y="0" width="94" height="72" format="ss" align="START">
+                <Font family="sans-serif-condensed" size="60" weight="BOLD" color="#FF161A16" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="329" y="235" width="94" height="72" alpha="115">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText x="0" y="0" width="94" height="72" format="ss" align="START">
+                <Font family="sans-serif-condensed" size="60" weight="BOLD" color="#FFFFFFFF" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="330" y="236" width="94" height="72" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <TimeText x="0" y="0" width="94" height="72" format="ss" align="START">
                 <Font family="sans-serif-condensed" size="60" weight="BOLD" color="[CONFIGURATION.themeColor.1]" />

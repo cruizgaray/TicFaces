@@ -1,5 +1,5 @@
 {
-  "version": 29,
+  "version": 30,
   "updated": "2026-12-31",
   "faces": [
     {
@@ -27,8 +27,9 @@
       "id": "ticatlas",
       "packageName": "com.ticwatch.ticatlas",
       "name": "TicAtlas",
-      "subtitle": "Topographic · Wallet · 6 colors",
-      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticatlas-release.apk"
+      "subtitle": "3D Topographic · Wallet · 6 colors",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticatlas-release.apk",
+      "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticatlas/src/main/res/drawable-nodpi/preview.png"
     },
     {
       "id": "ticchrono",

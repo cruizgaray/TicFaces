@@ -1,6 +1,6 @@
-# TicFaces — 27 Carátulas WFF + Gestor Móvil y Reloj (Wear OS 4)
+# TicFaces — 28 Carátulas WFF + Gestor Móvil y Reloj (Wear OS 4)
 
-Colección gratuita y de código abierto de **27 carátulas Watch Face Format (WFF v1)** de ultrabajo consumo para **TicWatch Pro 5**, **TicWatch Atlas** y relojes Wear OS 4, acompañada de:
+Colección gratuita y de código abierto de **28 carátulas Watch Face Format (WFF v1)** de ultrabajo consumo para **TicWatch Pro 5**, **TicWatch Atlas** y relojes Wear OS 4, acompañada de:
 * **`TicFaces Mobile` (`mobile-release.apk` v1.1.0)**: app Android para el teléfono con galería visual, sincronización desde GitHub, **mini-cliente ADB Wi-Fi integrado** (`dadb`, puerto `5555`) y botón **"Enviar APK"** (respaldo para *Bugjaeger* o *Wear Installer 2* en puertos TLS).
 * **`TicFaces Watch Manager` (`manager-release.apk`)**: app ligera para el reloj que lista las carátulas instaladas y abre el selector nativo en 1 toque.
 
@@ -39,6 +39,7 @@ Colección gratuita y de código abierto de **27 carátulas Watch Face Format (W
 | **TicApex** | Táctica outdoor bronce/oro con arcos laterales y anillo `SEC` vivo | 6 (Bronce, Cian, Esmeralda, Naranja, Sandstone, Grafito) | 6 editables + arco batería + fecha |
 | **TicPace** | Deportiva AMOLED apilada (`HH`/`MM` + `ss`) con barras horizontales | 6 (Hielo, Lima, Cian, Naranja, Sandstone, Coral) | 3 editables (Timer/Pasos/FC) + barras batería/pasos |
 | **TicArc** | Analógica minimalista con arco de 8 segmentos de pasos y fecha curva | 6 (Verde Lima, Cian, Naranja, Sandstone, Lavanda, Coral) | 1 editable (subesfera inferior) + arco pasos + fecha |
+| **TicNavy** | Náutica clásica 3D (azul marino, blanco y rojo) con franja central | 6 (Nautic Navy, Carmesí, Marfil, Pizarra, Bosque, Sandstone) | 2 editables (cápsulas laterales) + fecha + `ss` 3D |
 
 ---
 
@@ -58,7 +59,7 @@ Desde el reloj (mantener pulsado → **Personalizar**) **o desde el celular** en
 adb connect IP:PUERTO
 adb -s IP:PUERTO install -r ticatlas-release.apk
 ```
-*(Puedes instalar solo las que quieras o las 27 + `manager-release.apk`).*
+*(Puedes instalar solo las que quieras o las 28 + `manager-release.apk`).*
 
 ---
 

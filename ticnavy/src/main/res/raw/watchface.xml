@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+    <Metadata key="PREVIEW_TIME" value="10:12:45" />
+
+    <UserConfigurations>
+        <ColorConfiguration id="themeColor" displayName="theme_color_label" defaultValue="navy">
+            <!-- 0: HH primary bright | 1: MM heritage accent | 2: ss/date/labels | 3: dial background -->
+            <ColorOption id="navy" displayName="color_navy" colors="#FFFFFFFF #FFE01E2E #FFB8CBE6 #FF091B36" />
+            <ColorOption id="crimson" displayName="color_crimson" colors="#FFFFFFFF #FF102E5C #FFF2B6BE #FF6E101C" />
+            <ColorOption id="ivory" displayName="color_ivory" colors="#FF0B1F3A #FFC8102E #FF46628A #FFF4EFE6" />
+            <ColorOption id="slate" displayName="color_slate" colors="#FFFFFFFF #FFE01E2E #FFA8B8CC #FF1E293B" />
+            <ColorOption id="forest" displayName="color_forest" colors="#FFFFFFFF #FFD97706 #FFA7C4B5 #FF0F2E22" />
+            <ColorOption id="sandstone" displayName="color_sandstone" colors="#FFF7F2E8 #FFD4A574 #FFE6C8A0 #FF2E261E" />
+        </ColorConfiguration>
+    </UserConfigurations>
+
+    <Scene backgroundColor="[CONFIGURATION.themeColor.3]">
+        <!-- Fondo negro AMOLED puro en modo Ambiente (AOD) -->
+        <PartDraw x="0" y="0" width="450" height="450" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255" />
+            <Rectangle x="0" y="0" width="450" height="450">
+                <Fill color="#FF000000" />
+            </Rectangle>
+        </PartDraw>
+
+        <!-- Franja náutica horizontal (rojo + rayas blancas) y 60 marcas de minuto -->
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="bg_nautic" />
+        </PartImage>
+
+        <!-- Fecha superior centrada (ej. VIE 01 ENE) -->
+        <PartText x="115" y="28" width="220" height="32" alpha="245">
+            <Variant mode="AMBIENT" target="alpha" value="120" />
+            <Text align="CENTER">
+                <Font family="barlow_condensed_bold" size="22" weight="BOLD" color="[CONFIGURATION.themeColor.2]">
+                    <Upper>
+                        <Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /><Parameter expression="[MONTH_S]" /></Template>
+                    </Upper>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- Cápsulas de complicación izquierda y derecha sobre la franja náutica -->
+        <PartDraw x="28" y="200" width="88" height="50" alpha="240">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <RoundRectangle x="0" y="0" width="88" height="50" cornerRadius="25">
+                <Fill color="#EB07142A" />
+                <Stroke color="#A6FFFFFF" thickness="2" />
+            </RoundRectangle>
+        </PartDraw>
+        <PartDraw x="334" y="200" width="88" height="50" alpha="240">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <RoundRectangle x="0" y="0" width="88" height="50" cornerRadius="25">
+                <Fill color="#EB07142A" />
+                <Stroke color="#A6FFFFFF" thickness="2" />
+            </RoundRectangle>
+        </PartDraw>
+
+        <!-- =========================================================
+             HORA GIGANTE 3D (HH arriba / MM abajo / ss centrado base)
+             ========================================================= -->
+
+        <!-- 1. HORA (HH) — 3D multicapa -->
+        <DigitalClock x="128" y="57" width="210" height="170" alpha="185">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="210" height="170">
+                <Font family="barlow_condensed_bold" size="174" weight="BOLD" color="#FF000000" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="125" y="54" width="210" height="170" alpha="235">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="210" height="170">
+                <Font family="barlow_condensed_bold" size="174" weight="BOLD" color="#FF0A1426" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="122" y="51" width="210" height="170" alpha="240">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="210" height="170">
+                <Font family="barlow_condensed_bold" size="174" weight="BOLD" color="#FF1B2E4E" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="119" y="48" width="210" height="170" alpha="130">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="210" height="170">
+                <Font family="barlow_condensed_bold" size="174" weight="BOLD" color="#FFFFFFFF" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="120" y="49" width="210" height="170" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="185" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="210" height="170">
+                <Font family="barlow_condensed_bold" size="174" weight="BOLD" color="[CONFIGURATION.themeColor.0]" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- 2. MINUTO (MM) — 3D multicapa -->
+        <DigitalClock x="129" y="218" width="210" height="170" alpha="195">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="210" height="170">
+                <Font family="barlow_condensed_bold" size="174" weight="BOLD" color="#FF000000" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="125" y="214" width="210" height="170" alpha="235">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="210" height="170">
+                <Font family="barlow_condensed_bold" size="174" weight="BOLD" color="#FF2E080E" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="122" y="211" width="210" height="170" alpha="240">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="210" height="170">
+                <Font family="barlow_condensed_bold" size="174" weight="BOLD" color="#FF59121C" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="119" y="208" width="210" height="170" alpha="130">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="210" height="170">
+                <Font family="barlow_condensed_bold" size="174" weight="BOLD" color="#FFFFFFFF" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="120" y="209" width="210" height="170" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="180" />
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="210" height="170">
+                <Font family="barlow_condensed_bold" size="174" weight="BOLD" color="[CONFIGURATION.themeColor.1]" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- 3. SEGUNDOS (ss) — 3D centrado abajo -->
+        <DigitalClock x="179" y="366" width="100" height="50" alpha="175">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="ss" align="CENTER" x="0" y="0" width="100" height="50">
+                <Font family="barlow_condensed_bold" size="44" weight="BOLD" color="#FF000000" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="177" y="363" width="100" height="50" alpha="235">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="ss" align="CENTER" x="0" y="0" width="100" height="50">
+                <Font family="barlow_condensed_bold" size="44" weight="BOLD" color="#FF142238" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="174" y="360" width="100" height="50" alpha="120">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="ss" align="CENTER" x="0" y="0" width="100" height="50">
+                <Font family="barlow_condensed_bold" size="44" weight="BOLD" color="#FFFFFFFF" />
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="175" y="361" width="100" height="50" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <TimeText format="ss" align="CENTER" x="0" y="0" width="100" height="50">
+                <Font family="barlow_condensed_bold" size="44" weight="BOLD" color="[CONFIGURATION.themeColor.2]" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- SLOT 1: COMPLICACIÓN IZQUIERDA (Batería por defecto, editable) -->
+        <ComplicationSlot slotId="1" name="comp_left" displayName="comp_left"
+            x="28" y="200" width="88" height="50"
+            supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+            <BoundingRoundBox x="0" y="0" width="88" height="50" cornerRadius="25" />
+            <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="SHORT_TEXT" />
+            <Complication type="SHORT_TEXT">
+                <PartText x="4" y="11" width="80" height="28" alpha="250">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="barlow_condensed_bold" size="22" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartText x="4" y="11" width="80" height="28" alpha="250">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="barlow_condensed_bold" size="22" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="31" y="12" width="26" height="26" alpha="245" tintColor="#FFFFFFFF">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="31" y="12" width="26" height="26" alpha="245">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- SLOT 2: COMPLICACIÓN DERECHA (Pasos por defecto, editable) -->
+        <ComplicationSlot slotId="2" name="comp_right" displayName="comp_right"
+            x="334" y="200" width="88" height="50"
+            supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+            <BoundingRoundBox x="0" y="0" width="88" height="50" cornerRadius="25" />
+            <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" />
+            <Complication type="SHORT_TEXT">
+                <PartText x="4" y="11" width="80" height="28" alpha="250">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="barlow_condensed_bold" size="22" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartText x="4" y="11" width="80" height="28" alpha="250">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Text align="CENTER" ellipsis="TRUE" maxLines="1">
+                        <Font family="barlow_condensed_bold" size="22" weight="BOLD" color="#FFFFFFFF">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="31" y="12" width="26" height="26" alpha="245" tintColor="#FFFFFFFF">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="31" y="12" width="26" height="26" alpha="245">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+    </Scene>
+</WatchFace>

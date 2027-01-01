@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">TicNavy</string>
+    <string name="theme_color_label">Color</string>
+    <string name="color_navy">Nautic Navy</string>
+    <string name="color_crimson">Carmesí</string>
+    <string name="color_ivory">Marfil</string>
+    <string name="color_slate">Pizarra</string>
+    <string name="color_forest">Bosque</string>
+    <string name="color_sandstone">Sandstone</string>
+    <string name="comp_left">Métrica izquierda</string>
+    <string name="comp_right">Métrica derecha</string>
+</resources>

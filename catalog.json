@@ -1,6 +1,6 @@
 {
-  "version": 30,
-  "updated": "2026-12-31",
+  "version": 31,
+  "updated": "2027-01-01",
   "faces": [
     {
       "id": "ticbig",
@@ -203,6 +203,14 @@
       "subtitle": "Minimal analog · 8-seg step arc · 6 colors",
       "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticarc-release.apk",
       "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticarc/src/main/res/drawable-nodpi/preview.png"
+    },
+    {
+      "id": "ticnavy",
+      "packageName": "com.ticwatch.ticnavy",
+      "name": "TicNavy",
+      "subtitle": "3D Nautic Navy · Red/White stripe · 6 colors",
+      "apkUrl": "https://github.com/cruizgaray/TicFaces/releases/download/v1.1.0/ticnavy-release.apk",
+      "previewUrl": "https://raw.githubusercontent.com/cruizgaray/TicFaces/main/ticnavy/src/main/res/drawable-nodpi/preview.png"
     }
   ]
 }
